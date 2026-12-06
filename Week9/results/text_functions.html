@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:17px/1.65 'Noto Sans CJK TC','Noto Sans',sans-serif;margin:42px;color:#193047;background:#f5f7fa}h1,h2{color:#073d66}main{max-width:1120px;margin:auto}section{background:white;padding:25px 32px;margin:22px 0;border:1px solid #d9e1e8;border-radius:10px}pre{font:14px/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}.tag{color:#725200;background:#fff5cd;padding:8px}a{color:#005b97}</style><main><h1>作業一｜五個 Function 的實際回傳</h1><section><h2>lookup_product</h2><pre>{
+  &quot;arguments&quot;: {
+    &quot;sku&quot;: &quot;notebook&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;sku&quot;: &quot;notebook&quot;,
+    &quot;unit_price&quot;: 120,
+    &quot;currency&quot;: &quot;TWD&quot;
+  }
+}</pre></section><section><h2>check_inventory</h2><pre>{
+  &quot;arguments&quot;: {
+    &quot;sku&quot;: &quot;keyboard&quot;,
+    &quot;quantity&quot;: 4
+  },
+  &quot;returned&quot;: {
+    &quot;sku&quot;: &quot;keyboard&quot;,
+    &quot;requested&quot;: 4,
+    &quot;stock&quot;: 2,
+    &quot;available_quantity&quot;: 2,
+    &quot;fulfilled&quot;: false
+  }
+}</pre></section><section><h2>calculate_subtotal</h2><pre>{
+  &quot;arguments&quot;: {
+    &quot;items&quot;: [
+      {
+        &quot;sku&quot;: &quot;notebook&quot;,
+        &quot;quantity&quot;: 3
+      },
+      {
+        &quot;sku&quot;: &quot;pen&quot;,
+        &quot;quantity&quot;: 2
+      }
+    ]
+  },
+  &quot;returned&quot;: {
+    &quot;subtotal&quot;: 420,
+    &quot;currency&quot;: &quot;TWD&quot;,
+    &quot;items&quot;: [
+      {
+        &quot;sku&quot;: &quot;notebook&quot;,
+        &quot;quantity&quot;: 3
+      },
+      {
+        &quot;sku&quot;: &quot;pen&quot;,
+        &quot;quantity&quot;: 2
+      }
+    ]
+  }
+}</pre></section><section><h2>apply_discount</h2><pre>{
+  &quot;arguments&quot;: {
+    &quot;subtotal&quot;: 420,
+    &quot;code&quot;: &quot;STUDENT10&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;discounted_subtotal&quot;: 378.0,
+    &quot;discount&quot;: 42.0,
+    &quot;code&quot;: &quot;STUDENT10&quot;
+  }
+}</pre></section><section><h2>quote_shipping</h2><pre>{
+  &quot;arguments&quot;: {
+    &quot;discounted_subtotal&quot;: 378,
+    &quot;city&quot;: &quot;Hsinchu&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;shipping&quot;: 80,
+    &quot;total&quot;: 458,
+    &quot;currency&quot;: &quot;TWD&quot;
+  }
+}</pre></section></main></html>

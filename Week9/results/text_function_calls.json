@@ -1,0 +1,80 @@
+[
+  {
+    "function": "lookup_product",
+    "arguments": {
+      "sku": "notebook"
+    },
+    "returned": {
+      "sku": "notebook",
+      "unit_price": 120,
+      "currency": "TWD"
+    }
+  },
+  {
+    "function": "check_inventory",
+    "arguments": {
+      "sku": "keyboard",
+      "quantity": 4
+    },
+    "returned": {
+      "sku": "keyboard",
+      "requested": 4,
+      "stock": 2,
+      "available_quantity": 2,
+      "fulfilled": false
+    }
+  },
+  {
+    "function": "calculate_subtotal",
+    "arguments": {
+      "items": [
+        {
+          "sku": "notebook",
+          "quantity": 3
+        },
+        {
+          "sku": "pen",
+          "quantity": 2
+        }
+      ]
+    },
+    "returned": {
+      "subtotal": 420,
+      "currency": "TWD",
+      "items": [
+        {
+          "sku": "notebook",
+          "quantity": 3
+        },
+        {
+          "sku": "pen",
+          "quantity": 2
+        }
+      ]
+    }
+  },
+  {
+    "function": "apply_discount",
+    "arguments": {
+      "subtotal": 420,
+      "code": "STUDENT10"
+    },
+    "returned": {
+      "discounted_subtotal": 378.0,
+      "discount": 42.0,
+      "code": "STUDENT10"
+    }
+  },
+  {
+    "function": "quote_shipping",
+    "arguments": {
+      "discounted_subtotal": 378,
+      "city": "Hsinchu"
+    },
+    "returned": {
+      "shipping": 80,
+      "total": 458,
+      "currency": "TWD"
+    }
+  }
+]

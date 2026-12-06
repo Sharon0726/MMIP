@@ -1,0 +1,205 @@
+[
+  {
+    "function": "acquire_photo",
+    "arguments": {
+      "name": "boat1.jpg",
+      "output": "data/boat1.jpg"
+    },
+    "returned": {
+      "path": "data/boat1.jpg",
+      "source": "https://raw.githubusercontent.com/opencv/opencv_extra/4.x/testdata/stitching/boat1.jpg",
+      "sha256": "c084dab5e87d0c7a018fc6ab75e847621f0809b20a968c42bfb5d58b81303f2e",
+      "width": 3888,
+      "height": 2592
+    },
+    "seconds": 0.6475299159646966
+  },
+  {
+    "function": "acquire_photo",
+    "arguments": {
+      "name": "boat2.jpg",
+      "output": "data/boat2.jpg"
+    },
+    "returned": {
+      "path": "data/boat2.jpg",
+      "source": "https://raw.githubusercontent.com/opencv/opencv_extra/4.x/testdata/stitching/boat2.jpg",
+      "sha256": "3bb4e222a5879d2555c3f1109e6b77284b418f378db02e6e86cc414f46fb33ad",
+      "width": 3888,
+      "height": 2592
+    },
+    "seconds": 0.5867294690106064
+  },
+  {
+    "function": "inspect_image",
+    "arguments": {
+      "path": "data/boat1.jpg"
+    },
+    "returned": {
+      "path": "data/boat1.jpg",
+      "width": 3888,
+      "height": 2592,
+      "brightness": 107.85,
+      "sharpness": 66.926,
+      "sha256": "c084dab5e87d0c7a018fc6ab75e847621f0809b20a968c42bfb5d58b81303f2e"
+    },
+    "seconds": 0.17489318898878992
+  },
+  {
+    "function": "resize_image",
+    "arguments": {
+      "path": "data/boat1.jpg",
+      "width": 640,
+      "output": "results/images/boat_small.png"
+    },
+    "returned": {
+      "path": "results/images/boat_small.png",
+      "width": 640,
+      "height": 427,
+      "sha256": "f77c832999be737323d3798ebdbb7ba6c2f765fd453a8957e45483bc21594f9d"
+    },
+    "seconds": 0.1107151210308075
+  },
+  {
+    "function": "crop_image",
+    "arguments": {
+      "path": "data/boat1.jpg",
+      "x": 100,
+      "y": 100,
+      "width": 300,
+      "height": 200,
+      "output": "results/images/boat_crop.png"
+    },
+    "returned": {
+      "path": "results/images/boat_crop.png",
+      "width": 300,
+      "height": 200,
+      "sha256": "c971824c7be6953d545bfa7efd58420154166b0ff7b54f33f2cfee6562dacae4"
+    },
+    "seconds": 0.0659708509920165
+  },
+  {
+    "function": "grayscale_image",
+    "arguments": {
+      "path": "data/boat1.jpg",
+      "output": "results/images/boat_gray.png"
+    },
+    "returned": {
+      "path": "results/images/boat_gray.png",
+      "width": 3888,
+      "height": 2592,
+      "sha256": "e1705471f047826bfff37459c10a150f0c647d49e6ef3225fada4dc53478e616"
+    },
+    "seconds": 0.1966185180353932
+  },
+  {
+    "function": "edge_image",
+    "arguments": {
+      "path": "data/boat1.jpg",
+      "output": "results/images/boat_edges.png"
+    },
+    "returned": {
+      "path": "results/images/boat_edges.png",
+      "width": 3888,
+      "height": 2592,
+      "sha256": "65beca5578de8fec04ac7a4907a56ca05108a15f95fdf5c1b1a4ed319155691e",
+      "edge_ratio": 0.0257
+    },
+    "seconds": 0.19110695197014138
+  },
+  {
+    "function": "color_histogram",
+    "arguments": {
+      "path": "data/boat1.jpg",
+      "bins": 8
+    },
+    "returned": {
+      "path": "data/boat1.jpg",
+      "bins": 8,
+      "bgr": [
+        [
+          0.045788999646902084,
+          0.1393119990825653,
+          0.23975799977779388,
+          0.2200320065021515,
+          0.3134729862213135,
+          0.03967199847102165,
+          0.0016189999878406525,
+          0.0003459999861661345
+        ],
+        [
+          0.034641001373529434,
+          0.12597300112247467,
+          0.2223699986934662,
+          0.26854899525642395,
+          0.2962630093097687,
+          0.04695900157094002,
+          0.004513999912887812,
+          0.0007300000288523734
+        ],
+        [
+          0.026514999568462372,
+          0.09719700366258621,
+          0.2339179962873459,
+          0.2776489853858948,
+          0.24740000069141388,
+          0.08713799715042114,
+          0.026402000337839127,
+          0.0037799999117851257
+        ]
+      ]
+    },
+    "seconds": 0.07927564601413906
+  },
+  {
+    "function": "match_features",
+    "arguments": {
+      "left": "data/boat1.jpg",
+      "right": "data/boat2.jpg"
+    },
+    "returned": {
+      "matches": 557,
+      "inliers": 425,
+      "inlier_ratio": 0.76302,
+      "median_reprojection_error_px": 0.3254,
+      "homography_right_to_left": [
+        [
+          0.8092169456953968,
+          0.0042905327900897225,
+          1216.9359198156978
+        ],
+        [
+          -0.06268839871615388,
+          0.9402966565041427,
+          59.617376436009266
+        ],
+        [
+          -5.0984794440095386e-05,
+          3.5629383454542103e-06,
+          1.0
+        ]
+      ]
+    },
+    "seconds": 2.760286503995303
+  },
+  {
+    "function": "stitch_images",
+    "arguments": {
+      "left": "data/boat1.jpg",
+      "right": "data/boat2.jpg",
+      "output": "results/images/panorama.png"
+    },
+    "returned": {
+      "path": "results/images/panorama.png",
+      "width": 5442,
+      "height": 3009,
+      "sha256": "5dbaaf0b6f11e870ef8b950c6df85afa2828d53d85a3c64c9ba619231e41f350",
+      "matches": 557,
+      "inliers": 425,
+      "inlier_ratio": 0.76302,
+      "median_reprojection_error_px": 0.3254,
+      "overlap_pixels": 6801653,
+      "method": "SIFT + RANSAC + perspective warp + feather blend"
+    },
+    "seconds": 4.729810627992265
+  }
+]

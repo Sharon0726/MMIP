@@ -1,0 +1,9 @@
+{
+  "checks": {
+    "all_evidence_available": false
+  },
+  "details": {
+    "exception": "FileNotFoundError(2, 'No such file or directory')"
+  },
+  "passed": false
+}

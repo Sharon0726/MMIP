@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+data/*.jpg
+results/images/*panorama.png
+results/images/boat_gray.png

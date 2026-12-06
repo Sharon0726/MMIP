@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "stdout": "{\"width\": 320, \"height\": 240}\n",
+  "stderr": "",
+  "program": "generated/validation_sandbox/program.py",
+  "files": [],
+  "sandbox": "bubblewrap; network disabled; input read-only; isolated output; CPU/memory/time limits"
+}

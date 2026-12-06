@@ -1,0 +1,32 @@
+{
+  "path_escape_rejected": true,
+  "forbidden_import_rejected": true,
+  "sandbox_image_read": true,
+  "sandbox_observation": {
+    "returncode": 0,
+    "stdout": "{\"width\": 320, \"height\": 240}\n",
+    "stderr": "",
+    "program": "generated/validation_sandbox/program.py",
+    "files": [],
+    "sandbox": "bubblewrap; network disabled; input read-only; isolated output; CPU/memory/time limits"
+  },
+  "panorama-workflow_frontmatter": true,
+  "image-quality-audit_frontmatter": true,
+  "tts_wav_nonempty": true,
+  "stt_nonempty": true,
+  "speech_roundtrip": {
+    "reference": "Please inspect the image and tell me its width and height.",
+    "tts": {
+      "path": "results/audio/smoke_command.wav",
+      "text": "Please inspect the image and tell me its width and height.",
+      "seconds": 2.879,
+      "engine": "Piper en_US-lessac-medium CPU",
+      "sha256": "3cc09492fcf574c787aabcf1cd3582f4ff41da53bf7f7a0a846c75342a94b205"
+    },
+    "stt": {
+      "text": "Please inspect the image and tell me its width and height.",
+      "language": "en",
+      "engine": "faster-whisper base.en CPU"
+    }
+  }
+}

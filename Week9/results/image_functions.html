@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:17px/1.65 'Noto Sans CJK TC','Noto Sans',sans-serif;margin:42px;color:#193047;background:#f5f7fa}h1,h2{color:#073d66}main{max-width:1120px;margin:auto}section{background:white;padding:25px 32px;margin:22px 0;border:1px solid #d9e1e8;border-radius:10px}pre{font:14px/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}.tag{color:#725200;background:#fff5cd;padding:8px}a{color:#005b97}</style><main><h1>作業二｜影像工具與線上照片取得</h1><section><h2>acquire_photo</h2><pre>{
+  &quot;function&quot;: &quot;acquire_photo&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;boat1.jpg&quot;,
+    &quot;output&quot;: &quot;data/boat1.jpg&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;path&quot;: &quot;data/boat1.jpg&quot;,
+    &quot;source&quot;: &quot;https://raw.githubusercontent.com/opencv/opencv_extra/4.x/testdata/stitching/boat1.jpg&quot;,
+    &quot;sha256&quot;: &quot;c084dab5e87d0c7a018fc6ab75e847621f0809b20a968c42bfb5d58b81303f2e&quot;,
+    &quot;width&quot;: 3888,
+    &quot;height&quot;: 2592
+  },
+  &quot;seconds&quot;: 0.6475299159646966
+}</pre></section><section><h2>acquire_photo</h2><pre>{
+  &quot;function&quot;: &quot;acquire_photo&quot;,
+  &quot;arguments&quot;: {
+    &quot;name&quot;: &quot;boat2.jpg&quot;,
+    &quot;output&quot;: &quot;data/boat2.jpg&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;path&quot;: &quot;data/boat2.jpg&quot;,
+    &quot;source&quot;: &quot;https://raw.githubusercontent.com/opencv/opencv_extra/4.x/testdata/stitching/boat2.jpg&quot;,
+    &quot;sha256&quot;: &quot;3bb4e222a5879d2555c3f1109e6b77284b418f378db02e6e86cc414f46fb33ad&quot;,
+    &quot;width&quot;: 3888,
+    &quot;height&quot;: 2592
+  },
+  &quot;seconds&quot;: 0.5867294690106064
+}</pre></section><section><h2>inspect_image</h2><pre>{
+  &quot;function&quot;: &quot;inspect_image&quot;,
+  &quot;arguments&quot;: {
+    &quot;path&quot;: &quot;data/boat1.jpg&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;path&quot;: &quot;data/boat1.jpg&quot;,
+    &quot;width&quot;: 3888,
+    &quot;height&quot;: 2592,
+    &quot;brightness&quot;: 107.85,
+    &quot;sharpness&quot;: 66.926,
+    &quot;sha256&quot;: &quot;c084dab5e87d0c7a018fc6ab75e847621f0809b20a968c42bfb5d58b81303f2e&quot;
+  },
+  &quot;seconds&quot;: 0.17489318898878992
+}</pre></section><section><h2>grayscale_image</h2><pre>{
+  &quot;function&quot;: &quot;grayscale_image&quot;,
+  &quot;arguments&quot;: {
+    &quot;path&quot;: &quot;data/boat1.jpg&quot;,
+    &quot;output&quot;: &quot;results/images/boat_gray.png&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;path&quot;: &quot;results/images/boat_gray.png&quot;,
+    &quot;width&quot;: 3888,
+    &quot;height&quot;: 2592,
+    &quot;sha256&quot;: &quot;e1705471f047826bfff37459c10a150f0c647d49e6ef3225fada4dc53478e616&quot;
+  },
+  &quot;seconds&quot;: 0.1966185180353932
+}</pre></section><section><h2>edge_image</h2><pre>{
+  &quot;function&quot;: &quot;edge_image&quot;,
+  &quot;arguments&quot;: {
+    &quot;path&quot;: &quot;data/boat1.jpg&quot;,
+    &quot;output&quot;: &quot;results/images/boat_edges.png&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;path&quot;: &quot;results/images/boat_edges.png&quot;,
+    &quot;width&quot;: 3888,
+    &quot;height&quot;: 2592,
+    &quot;sha256&quot;: &quot;65beca5578de8fec04ac7a4907a56ca05108a15f95fdf5c1b1a4ed319155691e&quot;,
+    &quot;edge_ratio&quot;: 0.0257
+  },
+  &quot;seconds&quot;: 0.19110695197014138
+}</pre></section><section><h2>match_features</h2><pre>{
+  &quot;function&quot;: &quot;match_features&quot;,
+  &quot;arguments&quot;: {
+    &quot;left&quot;: &quot;data/boat1.jpg&quot;,
+    &quot;right&quot;: &quot;data/boat2.jpg&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;matches&quot;: 557,
+    &quot;inliers&quot;: 425,
+    &quot;inlier_ratio&quot;: 0.76302,
+    &quot;median_reprojection_error_px&quot;: 0.3254,
+    &quot;homography_right_to_left&quot;: [
+      [
+        0.8092169456953968,
+        0.0042905327900897225,
+        1216.9359198156978
+      ],
+      [
+        -0.06268839871615388,
+        0.9402966565041427,
+        59.617376436009266
+      ],
+      [
+        -5.0984794440095386e-05,
+        3.5629383454542103e-06,
+        1.0
+      ]
+    ]
+  },
+  &quot;seconds&quot;: 2.760286503995303
+}</pre></section><section><h2>stitch_images</h2><pre>{
+  &quot;function&quot;: &quot;stitch_images&quot;,
+  &quot;arguments&quot;: {
+    &quot;left&quot;: &quot;data/boat1.jpg&quot;,
+    &quot;right&quot;: &quot;data/boat2.jpg&quot;,
+    &quot;output&quot;: &quot;results/images/panorama.png&quot;
+  },
+  &quot;returned&quot;: {
+    &quot;path&quot;: &quot;results/images/panorama.png&quot;,
+    &quot;width&quot;: 5442,
+    &quot;height&quot;: 3009,
+    &quot;sha256&quot;: &quot;5dbaaf0b6f11e870ef8b950c6df85afa2828d53d85a3c64c9ba619231e41f350&quot;,
+    &quot;matches&quot;: 557,
+    &quot;inliers&quot;: 425,
+    &quot;inlier_ratio&quot;: 0.76302,
+    &quot;median_reprojection_error_px&quot;: 0.3254,
+    &quot;overlap_pixels&quot;: 6801653,
+    &quot;method&quot;: &quot;SIFT + RANSAC + perspective warp + feather blend&quot;
+  },
+  &quot;seconds&quot;: 4.729810627992265
+}</pre></section></main></html>
