@@ -1,0 +1,66 @@
+{
+  "reason": "Pilot revealed underspecified SKU schema and irrelevant few-shot examples. All finished and interrupted traces retained before a uniform revised comparison.",
+  "runs": [
+    {
+      "file": "traces/Qwen2.5-3B-Instruct_few_shot_stationery_v1.json",
+      "status": "max_steps",
+      "steps": 11,
+      "final": null,
+      "seconds": 673.3180070639937
+    },
+    {
+      "file": "traces/Qwen2.5-3B-Instruct_few_shot_stationery_v2.json",
+      "status": "max_steps",
+      "steps": 2,
+      "final": null,
+      "seconds": null
+    },
+    {
+      "file": "traces/Qwen2.5-3B-Instruct_zero_shot_inventory_v1.json",
+      "status": "finished",
+      "steps": 5,
+      "final": {
+        "subtotal": 5100,
+        "discounted_subtotal": 5100,
+        "shipping": 60,
+        "total": 5160,
+        "purchased_ssds": 3,
+        "purchased_keyboards": 4
+      },
+      "seconds": 356.09576186101185
+    },
+    {
+      "file": "traces/Qwen2.5-3B-Instruct_zero_shot_inventory_v2.json",
+      "status": "finished",
+      "steps": 9,
+      "final": {
+        "numeric_subtotal": 1200,
+        "discounted_subtotal": 1080.0,
+        "shipping": 0,
+        "total": 1080.0,
+        "purchased_quantities": {
+          "SSD12345": 3,
+          "KEYBOARD67890": 4
+        }
+      },
+      "seconds": 128.08694415696664
+    },
+    {
+      "file": "traces/Qwen2.5-3B-Instruct_zero_shot_stationery_v1.json",
+      "status": "max_steps",
+      "steps": 11,
+      "final": null,
+      "seconds": 162.37714376999065
+    },
+    {
+      "file": "traces/Qwen2.5-3B-Instruct_zero_shot_stationery_v2.json",
+      "status": "max_steps",
+      "steps": 11,
+      "final": null,
+      "seconds": 473.1137801539735
+    }
+  ],
+  "source_commit": "e881f67894e9506321d3b55918f73a715f56a6f1",
+  "note": "Raw trace status max_steps was also the initial in-progress marker in v1. A missing seconds field identifies the interrupted sixth run, not a finished failure.",
+  "revision_v2": "Enumerated allowed SKU/city/code arguments, typed basket items, concise validation feedback, two few-shot examples using real tools. All 24 final cases use the same revised interface."
+}

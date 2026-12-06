@@ -24,6 +24,7 @@ class Registry:
   return fn
  def call(self,name,args):
   if name not in self.tools:raise ValueError("Unknown tool: "+name)
-  jsonschema.validate(args,self.schemas[name]["parameters"])
+  try:jsonschema.validate(args,self.schemas[name]["parameters"])
+  except jsonschema.ValidationError as e:raise ValueError("Invalid arguments: "+e.message) from e
   return self.tools[name](**args)
  def menu(self):return list(self.schemas.values())

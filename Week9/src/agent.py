@@ -4,7 +4,7 @@ from pathlib import Path
 from common import ROOT, dump, digest
 STYLES={
  "zero_shot":"Select the next useful action from the tool menu using the observed results.",
- "few_shot":'Example unrelated to this shop: user asks for a temperature conversion. Assistant: {"reason":"Need the measured value.","action":"read_sensor","arguments":{"id":"lab"}}. Observation: {"celsius":20}. Assistant: {"reason":"Use the measurement.","action":"convert_temperature","arguments":{"celsius":20}}. Observation: {"fahrenheit":68}. Assistant: {"action":"final","answer":{"fahrenheit":68}}. These example tools are not available; select only from your real menu.',
+ "few_shot":'Worked example 1 (different order from the evaluated tasks):\nUser: Buy one pen delivered to Taipei with code NONE.\nAssistant: {"action":"lookup_product","arguments":{"sku":"pen"}}\nObservation: {"sku":"pen","unit_price":30,"currency":"TWD"}\nAssistant: {"action":"calculate_subtotal","arguments":{"items":[{"sku":"pen","quantity":1}]}}\nObservation: {"subtotal":30,"currency":"TWD"}\nAssistant: {"action":"apply_discount","arguments":{"subtotal":30,"code":"NONE"}}\nObservation: {"discounted_subtotal":30,"discount":0,"code":"NONE"}\nAssistant: {"action":"quote_shipping","arguments":{"discounted_subtotal":30,"city":"Taipei"}}\nObservation: {"shipping":60,"total":90,"currency":"TWD"}\nAssistant: {"action":"final","answer":{"subtotal":30,"discounted_subtotal":30,"shipping":60,"total":90}}\nWorked example 2:\nUser: Can I buy six SSDs?\nAssistant: {"action":"check_inventory","arguments":{"sku":"ssd","quantity":6}}\nObservation: {"sku":"ssd","requested":6,"stock":5,"available_quantity":5,"fulfilled":false}\nAssistant: {"action":"final","answer":{"available_quantity":5,"fulfilled":false}}\nExamples end. Now solve the actual user request using its quantities, code and city.',
  "plan_verify":"Before acting, identify missing facts in a single short decision summary. Execute the necessary tools, then verify the final answer against observations, including units, stock limits and discounts. Never invent tool outputs."
 }
 class LocalLLM:
@@ -59,7 +59,7 @@ class Agent:
   system='You are a local ReAct agent. Return exactly one JSON object per turn. For a tool: {"reason":"short decision summary","action":"tool_name","arguments":{...}}. To finish: {"action":"final","answer":{...}}. Do not emit private chain-of-thought, markdown or simulated observations. Use only actual tool observations. Tools run after your response. A final answer is not a tool. Available tools: '+json.dumps(menu,ensure_ascii=False)+"\n"+STYLES[self.style]
   if self.skills:system+=" Read an appropriate Skill before a multi-step image workflow. Every decision has access to all 2 Skills, 11 Functions, and generate_code."
   messages=[{"role":"system","content":system},{"role":"user","content":question}]
-  trace={"run_id":run_id,"model":self.llm.id,"revision":self.llm.revision,"device":self.llm.device,"dtype":str(self.llm.dtype),"style":self.style,"question":question,"menu":menu,"system_prompt":system,"steps":[],"final":None,"status":"max_steps"}
+  trace={"run_id":run_id,"model":self.llm.id,"revision":self.llm.revision,"device":self.llm.device,"dtype":str(self.llm.dtype),"style":self.style,"question":question,"menu":menu,"system_prompt":system,"steps":[],"final":None,"status":"running"}
   start=time.perf_counter();loaded=set()
   for step in range(max_steps):
    raw,timing=self.llm.generate(messages,1500 if self.skills else 600)
@@ -87,6 +87,7 @@ class Agent:
    messages.append({"role":"user","content":"Actual tool observation: "+json.dumps(observation,ensure_ascii=False)})
    trace["steps"].append(entry)
    dump(ROOT/"results/traces"/(run_id+".json"),trace)
+  if trace["status"]=="running":trace["status"]="max_steps"
   trace["seconds"]=time.perf_counter()-start
   trace["llm_calls"]=len(trace["steps"])
   dump(ROOT/"results/traces"/(run_id+".json"),trace)

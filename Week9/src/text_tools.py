@@ -4,7 +4,7 @@ R=Registry()
 CATALOG={"notebook":{"price":120,"stock":20},"pen":{"price":30,"stock":50},"ssd":{"price":900,"stock":5},"keyboard":{"price":600,"stock":2}}
 @R.tool
 def lookup_product(sku:str):
- """Return unit price in TWD for notebook, pen, ssd or keyboard."""
+ """Return unit price in TWD. sku is exactly notebook, pen, ssd or keyboard; never invent product codes."""
  return {"sku":sku,"unit_price":CATALOG[sku]["price"],"currency":"TWD"}
 @R.tool
 def check_inventory(sku:str,quantity:int):
@@ -34,3 +34,14 @@ def quote_shipping(discounted_subtotal:float,city:str):
  if discounted_subtotal<0:raise ValueError("negative subtotal")
  cost={"Hsinchu":80,"Taipei":60}[city] if discounted_subtotal<1000 else 0
  return {"shipping":cost,"total":round(discounted_subtotal+cost,2),"currency":"TWD"}
+
+# Explicit semantic constraints are part of the interface presented to both models.
+for name in ["lookup_product","check_inventory"]:
+ R.schemas[name]["parameters"]["properties"]["sku"]["enum"]=list(CATALOG)
+R.schemas["check_inventory"]["parameters"]["properties"]["quantity"]["minimum"]=0
+R.schemas["calculate_subtotal"]["parameters"]["properties"]["items"].update({
+ "minItems":1,"items":{"type":"object","properties":{"sku":{"type":"string","enum":list(CATALOG)},"quantity":{"type":"integer","minimum":0}},"required":["sku","quantity"],"additionalProperties":False}})
+R.schemas["apply_discount"]["parameters"]["properties"]["code"]["enum"]=["STUDENT10","NONE"]
+R.schemas["apply_discount"]["parameters"]["properties"]["subtotal"]["minimum"]=0
+R.schemas["quote_shipping"]["parameters"]["properties"]["city"]["enum"]=["Hsinchu","Taipei"]
+R.schemas["quote_shipping"]["parameters"]["properties"]["discounted_subtotal"]["minimum"]=0
