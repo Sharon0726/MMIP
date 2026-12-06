@@ -49,3 +49,5 @@ python scripts/gpu_guard.py python scripts/voice_chat.py --audio data/request.wa
 ```
 
 回覆 WAV 與對話歷史存於 results/。模型一次只處理一輪後釋放 GPU。
+
+GPU 查詢失敗（例如驅動回報 Unknown Error）、逾時或不完整時，guard 記錄錯誤並等待，絕不視為空閒；若自己的運算中失去程序資訊，會停止自己的工作後重試。2026-12-06 已針對實際發生的驅動查詢錯誤完成 5 項 CPU 回歸檢查：`python scripts/test_gpu_guard.py`。
