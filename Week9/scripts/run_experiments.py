@@ -75,7 +75,7 @@ def run_multimodal():
  llm.close()
 if __name__=="__main__":
  mode=sys.argv[1] if len(sys.argv)>1 else "all"
- dump(ROOT/"results/runtime.json",{"host":"91","hostname":os.uname().nodename,"gpu_uuid":os.environ.get("MMIP_GPU_UUID"),"physical_gpu_index":os.environ.get("MMIP_GPU_INDEX"),"visible_devices":os.environ.get("CUDA_VISIBLE_DEVICES"),"start_unix":time.time(),"python":sys.version})
+ dump(ROOT/"results/runtime.json",{"host":"91","hostname":os.uname().nodename,"device":os.environ.get("MMIP_DEVICE","cuda"),"cpu_threads":8 if os.environ.get("MMIP_DEVICE")=="cpu" else 4,"gpu_uuid":os.environ.get("MMIP_GPU_UUID"),"physical_gpu_index":os.environ.get("MMIP_GPU_INDEX"),"visible_devices":os.environ.get("CUDA_VISIBLE_DEVICES"),"start_unix":time.time(),"python":sys.version})
  dump(ROOT/"results/tasks.json",TASKS)
  if mode in ["all","text"]:
   for model in MODELS:run_text(model)

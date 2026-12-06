@@ -45,7 +45,7 @@ try:
  checks["generated_overlay_exists"]=cv2.imread(str(folder/"overlay.png")) is not None
  checks["cpu_checks_pass"]=all(v for v in load("results/cpu_checks.json").values() if isinstance(v,bool))
  runtime=load("results/runtime.json")
- checks["single_gpu_visible"]=runtime["visible_devices"].startswith("GPU-") and "," not in runtime["visible_devices"]
+ checks["at_most_one_gpu"]=(runtime.get("device")=="cpu" and runtime["visible_devices"]=="") or (runtime["visible_devices"].startswith("GPU-") and "," not in runtime["visible_devices"])
  details["text_successes"]=sum(r["passed"] for r in rows)
 except Exception as e:
  checks["all_evidence_available"]=False;details["exception"]=repr(e)

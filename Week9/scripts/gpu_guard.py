@@ -1,5 +1,5 @@
-"""Acquire one verified idle GPU; telemetry failures always defer execution."""
-import subprocess, os, json, time, fcntl, sys, signal
+"""Acquire one independently verified idle GPU; never use an unreadable device."""
+import subprocess, os, json, time, fcntl, sys, signal, pwd
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class TelemetryError(RuntimeError):pass
@@ -7,32 +7,56 @@ def smi(fields):
  try:
   result=subprocess.run(["nvidia-smi",fields,"--format=csv,noheader,nounits"],capture_output=True,text=True,timeout=15,check=True)
  except (OSError,subprocess.SubprocessError) as e:
-  detail=(getattr(e,"stdout","") or "")+(getattr(e,"stderr","") or "")
-  if isinstance(detail,bytes):detail=detail.decode(errors="replace")
-  raise TelemetryError(str(e)+": "+detail.strip()[:700]) from e
+  raise TelemetryError(str(e)) from e
  return result.stdout
-def process_records():
- records=[]
- for row in smi("--query-compute-apps=gpu_uuid,pid").splitlines():
-  if not row.strip():continue
-  parts=[x.strip() for x in row.split(",")]
-  if len(parts)!=2 or not parts[0].startswith("GPU-") or not parts[1].isdigit():
-   raise TelemetryError("Malformed GPU process telemetry")
-  records.append((parts[0],int(parts[1])))
- return records
-def query():
- rows=smi("--query-gpu=index,uuid,memory.used,utilization.gpu")
- busy={uuid for uuid,pid in process_records()}
+def inventory():
  result=[]
+ for path in sorted(Path("/proc/driver/nvidia/gpus").glob("*/information")):
+  fields={line.split(":",1)[0].strip():line.split(":",1)[1].strip() for line in path.read_text().splitlines() if ":" in line}
+  result.append({"pci":path.parent.name,"uuid":fields["GPU UUID"],"index":int(fields["Device Minor"])})
+ if not result:raise TelemetryError("No driver device inventory")
+ return result
+def display_baseline(process):
+ """Exclude only GDM's tiny system Xorg allocation, not user graphics work."""
  try:
-  for row in rows.splitlines():
-   index,uuid,mem,util=[x.strip() for x in row.split(",")]
-   if not uuid.startswith("GPU-"):raise ValueError("Invalid UUID")
-   gpu=dict(index=int(index),uuid=uuid,memory_mib=int(mem),utilization=int(util),busy=uuid in busy)
-   if gpu["memory_mib"]<0 or not 0<=gpu["utilization"]<=100:raise ValueError("Invalid readings")
-   result.append(gpu)
- except ValueError as e:raise TelemetryError("Invalid GPU telemetry: "+str(e)) from e
- if not result:raise TelemetryError("No GPU telemetry returned")
+  p=Path("/proc")/str(process.pid)
+  return (p/"comm").read_text().strip()=="Xorg" and pwd.getpwuid(p.stat().st_uid).pw_name=="gdm" and 0<=process.usedGpuMemory<=16*1024**2
+ except (OSError,KeyError):return False
+def records_for_handle(n,handle):
+ compute=[(n.nvmlDeviceGetUUID(handle),p.pid) for p in n.nvmlDeviceGetComputeRunningProcesses(handle)]
+ graphics=[(n.nvmlDeviceGetUUID(handle),p.pid) for p in n.nvmlDeviceGetGraphicsRunningProcesses(handle) if not display_baseline(p)]
+ return sorted(set(compute+graphics))
+def process_records(gpu):
+ import pynvml as n
+ try:
+  n.nvmlInit()
+  try:
+   h=n.nvmlDeviceGetHandleByPciBusId(gpu["pci"])
+   if n.nvmlDeviceGetUUID(h)!=gpu["uuid"]:raise TelemetryError("GPU identity changed")
+   return records_for_handle(n,h)
+  finally:n.nvmlShutdown()
+ except n.NVMLError as e:raise TelemetryError("Selected GPU unreadable: "+str(e)) from e
+def query():
+ import pynvml as n
+ result=[];errors=[]
+ try:
+  n.nvmlInit()
+  try:
+   for device in inventory():
+    try:
+     h=n.nvmlDeviceGetHandleByPciBusId(device["pci"])
+     if n.nvmlDeviceGetUUID(h)!=device["uuid"]:raise TelemetryError("GPU identity changed")
+     # v2 separates driver-reserved VRAM from memory actually in use.
+     memory=n.nvmlDeviceGetMemoryInfo(h,version=n.nvmlMemory_v2)
+     utilization=n.nvmlDeviceGetUtilizationRates(h).gpu
+     if memory.used<0 or not 0<=utilization<=100:raise TelemetryError("Invalid GPU reading")
+     processes=records_for_handle(n,h)
+     result.append({**device,"memory_mib":memory.used//1048576,"reserved_mib":memory.reserved//1048576,"utilization":utilization,"busy":bool(processes),"process_pids":[p for _,p in processes],"source":"NVML per PCI device"})
+    except (n.NVMLError,TelemetryError) as e:errors.append({"pci":device["pci"],"uuid":device["uuid"],"error":str(e)})
+  finally:n.nvmlShutdown()
+ except n.NVMLError as e:raise TelemetryError("NVML unavailable: "+str(e)) from e
+ if errors:record("unavailable_devices",devices=errors)
+ if not result:raise TelemetryError("No independently readable GPU")
  return result
 def idle(gpu):return not gpu["busy"] and gpu["memory_mib"]<=100 and gpu["utilization"]==0
 def record(event,**fields):
@@ -77,7 +101,7 @@ def acquire(command):
      time.sleep(5)
      if process.poll() is not None:break
      try:
-      records=process_records()
+      records=process_records(gpu)
       for uuid,pid in records:
        if uuid!=gpu["uuid"]:continue
        try:ours=os.getpgid(pid)==process.pid

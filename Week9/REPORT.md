@@ -1,6 +1,6 @@
 # Week 9：Function Calling、ReAct、Skills 與動態程式生成
 
-狀態：**實作及 CPU 檢查完成；GPU 實驗等待閒置顯卡／執行中，尚未宣稱整份作業完成。**
+狀態：**實作及 CPU 檢查完成；模型實驗執行中（裝置與精度以 runtime／trace 記錄為準），尚未宣稱整份作業完成。**
 
 課程 PDF 第 98–100 頁為三份作業依據；原資料夾只有兩張作業截圖，第三份已從 PDF 核對。所有實作、模型下載、推論、影像與語音處理、報告渲染均在主機 91 進行。
 
@@ -31,7 +31,7 @@
 
 ### 語音介面
 本機英語 TTS／STT；測試輸入為合成語音，並非真人麥克風錄音。語音辨識文字交給同一個 Agent 選擇影像工具，再把結果轉成語音。支援 WAV 檔案對話；沒有宣稱已測試即時麥克風或中文辨識。
-完整 Agent 語音對話待 GPU 實驗；目前 CPU smoke test 已通過，見 [CPU 檢查](results/cpu_checks.json) 與 [測試語音](results/audio/smoke_command.wav)。
+完整 Agent 語音對話待模型實驗；目前 CPU smoke test 已通過，見 [CPU 檢查](results/cpu_checks.json) 與 [測試語音](results/audio/smoke_command.wav)。
 
 ## 作業三：Skills 與自主產生程式碼
 [panorama-workflow](skills/panorama-workflow/SKILL.md) 說明拼接及品質檢查；[image-quality-audit](skills/image-quality-audit/SKILL.md) 指導量化影像分析，並明確指出現有工具缺少紅色分割及質心標記。

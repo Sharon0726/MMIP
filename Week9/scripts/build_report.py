@@ -31,7 +31,7 @@ for name in ["panorama","boat_gray","boat_edges"]:
 rows=read("results/Qwen2.5-3B-Instruct_scores.json",[])+read("results/Qwen3-4B_scores.json",[])
 report=["# Week 9：Function Calling、ReAct、Skills 與動態程式生成",""]
 complete=read("results/verification.json",{}).get("passed",False)
-report+=["狀態："+("程式與實驗已完成並通過結果驗證。" if complete else "**實作及 CPU 檢查完成；GPU 實驗等待閒置顯卡／執行中，尚未宣稱整份作業完成。**"),"",
+report+=["狀態："+("程式與實驗已完成並通過結果驗證。" if complete else "**實作及 CPU 檢查完成；模型實驗執行中（裝置與精度以 runtime／trace 記錄為準），尚未宣稱整份作業完成。**"),"",
 "課程 PDF 第 98–100 頁為三份作業依據；原資料夾只有兩張作業截圖，第三份已從 PDF 核對。所有實作、模型下載、推論、影像與語音處理、報告渲染均在主機 91 進行。",
 "",
 "## 作業一：五個 Function 與六組比較",
@@ -82,7 +82,7 @@ page("cache_evidence","作業二｜快取前後實測",'<section><pre>'+pretty(c
 voice=read("results/voice_demo.json",read("results/cpu_checks.json",{}).get("speech_roundtrip",{}))
 report+=["","### 語音介面",
 "本機英語 TTS／STT；測試輸入為合成語音，並非真人麥克風錄音。語音辨識文字交給同一個 Agent 選擇影像工具，再把結果轉成語音。支援 WAV 檔案對話；沒有宣稱已測試即時麥克風或中文辨識。",
-("[語音測試資料](results/voice_demo.json) · [使用者指令 WAV](results/audio/user_command.wav) · [Agent 回覆 WAV](results/audio/agent_reply.wav)" if (ROOT/"results/voice_demo.json").exists() else "完整 Agent 語音對話待 GPU 實驗；目前 CPU smoke test 已通過，見 [CPU 檢查](results/cpu_checks.json) 與 [測試語音](results/audio/smoke_command.wav)。")]
+("[語音測試資料](results/voice_demo.json) · [使用者指令 WAV](results/audio/user_command.wav) · [Agent 回覆 WAV](results/audio/agent_reply.wav)" if (ROOT/"results/voice_demo.json").exists() else "完整 Agent 語音對話待模型實驗；目前 CPU smoke test 已通過，見 [CPU 檢查](results/cpu_checks.json) 與 [測試語音](results/audio/smoke_command.wav)。")]
 page("voice_evidence","作業二｜語音輸入與回覆",'<section><pre>'+pretty(voice)+'</pre></section>')
 cg=read("results/traces/skill_codegen.json");st=read("results/traces/skill_panorama.json")
 report+=["","## 作業三：Skills 與自主產生程式碼",

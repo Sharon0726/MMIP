@@ -11,27 +11,32 @@ class LocalLLM:
  def __init__(self,model_id):
   import torch
   from transformers import AutoTokenizer, AutoModelForCausalLM
-  if not os.environ.get("MMIP_GPU_UUID"):raise RuntimeError("Run via scripts/gpu_guard.py")
-  torch.set_num_threads(4)
-  if torch.cuda.device_count()!=1:raise RuntimeError("Exactly one visible GPU is required")
+  self.device="cpu" if os.environ.get("MMIP_DEVICE")=="cpu" else "cuda:0"
+  torch.set_num_threads(8 if self.device=="cpu" else 4)
+  if self.device=="cpu":
+   if os.environ.get("CUDA_VISIBLE_DEVICES")!="":raise RuntimeError("CPU mode requires CUDA_VISIBLE_DEVICES empty")
+  else:
+   if not os.environ.get("MMIP_GPU_UUID"):raise RuntimeError("Run GPU mode via scripts/gpu_guard.py")
+   if torch.cuda.device_count()!=1:raise RuntimeError("Exactly one visible usable GPU is required")
+  self.dtype=torch.float32 if self.device=="cpu" else torch.float16
   self.id=model_id;self.torch=torch
   self.tokenizer=AutoTokenizer.from_pretrained(model_id,local_files_only=True)
-  self.model=AutoModelForCausalLM.from_pretrained(model_id,torch_dtype=torch.float16,local_files_only=True,attn_implementation="sdpa").to("cuda:0").eval()
+  self.model=AutoModelForCausalLM.from_pretrained(model_id,torch_dtype=self.dtype,local_files_only=True,attn_implementation="sdpa").to(self.device).eval()
   self.revision=getattr(self.model.config,"_commit_hash",None)
   self.calls=0
  def generate(self,messages,max_new_tokens=600):
-  encoded=self.tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,return_tensors="pt",return_dict=True,enable_thinking=False).to("cuda:0")
+  encoded=self.tokenizer.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,return_tensors="pt",return_dict=True,enable_thinking=False).to(self.device)
   start=time.perf_counter()
   with self.torch.inference_mode():
    tokens=self.model.generate(**encoded,max_new_tokens=max_new_tokens,do_sample=False,pad_token_id=self.tokenizer.eos_token_id)
-  self.torch.cuda.synchronize()
+  if self.device!="cpu":self.torch.cuda.synchronize()
   self.calls+=1
   raw=self.tokenizer.decode(tokens[0][encoded["input_ids"].shape[-1]:],skip_special_tokens=True)
   raw=re.sub(r"<think>.*?</think>","",raw,flags=re.S).strip()
   return raw,{"seconds":time.perf_counter()-start,"input_tokens":encoded["input_ids"].shape[-1],"output_tokens":tokens.shape[-1]-encoded["input_ids"].shape[-1]}
  def close(self):
   del self.model
-  self.torch.cuda.empty_cache()
+  if self.device!="cpu":self.torch.cuda.empty_cache()
 def parse_action(raw):
  raw=re.sub(r"^\x60\x60\x60(?:json)?\s*|\x60\x60\x60$","",raw.strip()).strip()
  start=raw.find("{")
@@ -54,7 +59,7 @@ class Agent:
   system='You are a local ReAct agent. Return exactly one JSON object per turn. For a tool: {"reason":"short decision summary","action":"tool_name","arguments":{...}}. To finish: {"action":"final","answer":{...}}. Do not emit private chain-of-thought, markdown or simulated observations. Use only actual tool observations. Tools run after your response. A final answer is not a tool. Available tools: '+json.dumps(menu,ensure_ascii=False)+"\n"+STYLES[self.style]
   if self.skills:system+=" Read an appropriate Skill before a multi-step image workflow. Every decision has access to all 2 Skills, 11 Functions, and generate_code."
   messages=[{"role":"system","content":system},{"role":"user","content":question}]
-  trace={"run_id":run_id,"model":self.llm.id,"revision":self.llm.revision,"style":self.style,"question":question,"menu":menu,"system_prompt":system,"steps":[],"final":None,"status":"max_steps"}
+  trace={"run_id":run_id,"model":self.llm.id,"revision":self.llm.revision,"device":self.llm.device,"dtype":str(self.llm.dtype),"style":self.style,"question":question,"menu":menu,"system_prompt":system,"steps":[],"final":None,"status":"max_steps"}
   start=time.perf_counter();loaded=set()
   for step in range(max_steps):
    raw,timing=self.llm.generate(messages,1500 if self.skills else 600)
@@ -91,7 +96,7 @@ class ResponseCache:
  def __init__(self):self.directory=ROOT.parent/"work/response_cache";self.directory.mkdir(exist_ok=True)
  def key(self,agent,question,inputs):
   source_hash={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/"src").glob("*.py"))}
-  payload={"model":agent.llm.id,"revision":agent.llm.revision,"style":agent.style,"skills":agent.skills,"question":question,"menu":agent.menu(),"sources":source_hash,"inputs":{p:digest(ROOT/p) for p in inputs}}
+  payload={"model":agent.llm.id,"revision":agent.llm.revision,"device":agent.llm.device,"dtype":str(agent.llm.dtype),"style":agent.style,"skills":agent.skills,"question":question,"menu":agent.menu(),"sources":source_hash,"inputs":{p:digest(ROOT/p) for p in inputs}}
   return hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
  def execute(self,agent,question,run_id,inputs):
   start=time.perf_counter();key=self.key(agent,question,inputs);p=self.directory/(key+".json")

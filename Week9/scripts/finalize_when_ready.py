@@ -16,7 +16,7 @@ while True:
   if result.returncode==0:
    p=root/"README.md";s=p.read_text()
    old="**目前狀態：程式與 CPU 檢查完成，正式 GPU 模型實驗等待閒置顯卡。結果尚未全部完成；自動追蹤持續至驗證與上傳完成。**"
-   s=s.replace(old,"**程式與全部實驗已完成，結果驗證通過。期末構想表單由使用者自行完成，本任務已跳過。**")
+   s="\n".join("**程式與全部實驗已完成，結果驗證通過。期末構想表單由使用者自行完成，本任務已跳過。**" if line.startswith("**目前狀態：") else line for line in s.split("\n"))
    p.write_text(s)
   print(state["status"],flush=True);break
  time.sleep(30)

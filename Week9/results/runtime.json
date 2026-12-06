@@ -1,0 +1,11 @@
+{
+  "host": "91",
+  "hostname": "acvlab",
+  "device": "cpu",
+  "cpu_threads": 8,
+  "gpu_uuid": null,
+  "physical_gpu_index": null,
+  "visible_devices": "",
+  "start_unix": 1796566234.7326539,
+  "python": "3.11.18 (main, Oct 26 2026, 18:19:35) [GCC 14.3.0]"
+}

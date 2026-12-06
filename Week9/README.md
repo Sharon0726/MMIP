@@ -1,5 +1,5 @@
 # Week 9 — LLM / 多模態 AI Agent
-**目前狀態：程式與 CPU 檢查完成，正式 GPU 模型實驗等待閒置顯卡。結果尚未全部完成；自動追蹤持續至驗證與上傳完成。**
+**目前狀態：因主機 CUDA 驅動無法初始化，模型實驗改於 91 的 CPU 執行（8 執行緒、float32、GPU 可見數為 0）。其餘實作及 CPU 工具檢查已完成，追蹤持續至全部驗證與上傳完成。**
 
 三份作業依課程 PDF 第 98–100 頁實作。所有程式、環境、模型與測試位於 **91**：
 `/home/sysu/MMIP_Week9_20261206/Week9`。此 repository 僅收錄程式、可審閱證據與報告，不包含模型權重。
@@ -27,7 +27,7 @@ python scripts/verify_results.py
 python scripts/build_report.py
 ```
 
-CPU 步驟不使用顯卡。gpu_guard 先檢查所有可見 GPU 的程序、顯存及使用率，只選一張無運算程序、顯存 ≤100 MiB、使用率 0% 的 GPU；再檢查一次後以 UUID 設定 CUDA_VISIBLE_DEVICES。全部忙碌就等待，每 60 秒重試。若同卡出現其他程序，僅終止自己的程序並讓出 GPU。無法替其他使用者做系統層級保留，但會以程序監控降低競用風險。91 名稱為 3090×8；本次 nvidia-smi 實際只列出 7 張。
+CPU 步驟不使用顯卡。gpu_guard 透過 NVML 逐一檢查 PCI 裝置的程序、顯存及使用率，只選一張無運算程序、顯存 ≤100 MiB、使用率 0% 的 GPU；再檢查一次後以 UUID 設定 CUDA_VISIBLE_DEVICES。全部忙碌就等待，每 60 秒重試。若同卡出現其他程序，僅終止自己的程序並讓出 GPU。無法替其他使用者做系統層級保留，但會以程序監控降低競用風險。91 名稱為 3090×8；本次 nvidia-smi 實際只列出 7 張。
 
 中斷重跑時會沿用已完成的文字實驗 trace；多模態比較可單獨執行：
 `python scripts/gpu_guard.py python scripts/run_experiments.py multimodal`。
@@ -51,3 +51,13 @@ python scripts/gpu_guard.py python scripts/voice_chat.py --audio data/request.wa
 回覆 WAV 與對話歷史存於 results/。模型一次只處理一輪後釋放 GPU。
 
 GPU 查詢失敗（例如驅動回報 Unknown Error）、逾時或不完整時，guard 記錄錯誤並等待，絕不視為空閒；若自己的運算中失去程序資訊，會停止自己的工作後重試。2026-12-06 已針對實際發生的驅動查詢錯誤完成 5 項 CPU 回歸檢查：`python scripts/test_gpu_guard.py`。
+
+若某張卡故障，僅排除無法完整讀取的裝置，其餘卡須通過獨立 NVML 查詢與二次確認。顯存以 NVML v2 的實際 used 計算，排除 driver reserved；僅忽略 gdm 的 Xorg 系統顯示程序且其配置須 ≤16 MiB，其他繪圖或運算程序一律視為忙碌。
+
+CPU 模式可直接執行，仍在同一台 91，明確隱藏所有 GPU：
+
+```bash
+CUDA_VISIBLE_DEVICES="" MMIP_DEVICE=cpu OMP_NUM_THREADS=8 python scripts/run_experiments.py all
+```
+
+本次最終比較若採 CPU，兩個模型與三種提示皆統一 float32、8 執行緒；不將 CPU 延遲稱為 RTX 3090 效能。

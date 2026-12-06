@@ -11,3 +11,4 @@ piper-tts
 faster-whisper
 playwright
 pyyaml
+nvidia-ml-py==13.615.71
