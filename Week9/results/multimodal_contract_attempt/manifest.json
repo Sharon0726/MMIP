@@ -1,0 +1,4 @@
+{
+  "reason": "Ad-hoc JSON controller repeatedly proposed final instead of required tool calls even after completion rejection. Preserved before using Qwen native function-call chat template.",
+  "interrupted": true
+}

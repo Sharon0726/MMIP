@@ -1,0 +1,7 @@
+{
+  "trace": "skill_codegen_161_20261207T072332_739083Z",
+  "original_trace": "skill_codegen",
+  "paused_trace": "skill_codegen_checked",
+  "host": "161",
+  "purpose": "Real separately named GPU repair after preserved CPU failures; no comparison scores overwritten."
+}

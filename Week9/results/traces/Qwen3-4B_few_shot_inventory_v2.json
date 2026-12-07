@@ -1,0 +1,344 @@
+{
+  "run_id": "Qwen3-4B_few_shot_inventory_v2",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "style": "few_shot",
+  "question": "For Taipei, price a stock-limited purchase: three SSDs and four keyboards requested. Use check_inventory for each and reduce any shortage to available stock; apply STUDENT10 and shipping to the purchasable basket. Return numeric subtotal, discounted_subtotal, shipping, total and purchased quantities.",
+  "menu": [
+    {
+      "name": "lookup_product",
+      "description": "Return unit price in TWD. sku is exactly notebook, pen, ssd or keyboard; never invent product codes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "notebook",
+              "pen",
+              "ssd",
+              "keyboard"
+            ]
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_inventory",
+      "description": "Check requested quantity against stock; return available quantity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "notebook",
+              "pen",
+              "ssd",
+              "keyboard"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calculate_subtotal",
+      "description": "Sum a basket of objects {sku, quantity}; does NOT check inventory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string",
+                  "enum": [
+                    "notebook",
+                    "pen",
+                    "ssd",
+                    "keyboard"
+                  ]
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "apply_discount",
+      "description": "STUDENT10 reduces merchandise subtotal by 10%; NONE gives no discount.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subtotal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "STUDENT10",
+              "NONE"
+            ]
+          }
+        },
+        "required": [
+          "subtotal",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_shipping",
+      "description": "Shipping is free at discounted subtotal >=1000; otherwise Hsinchu=80, Taipei=60. Returns total payable.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "discounted_subtotal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "city": {
+            "type": "string",
+            "enum": [
+              "Hsinchu",
+              "Taipei"
+            ]
+          }
+        },
+        "required": [
+          "discounted_subtotal",
+          "city"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "system_prompt": "You are a local ReAct agent. Return exactly one JSON object per turn. For a tool: {\"reason\":\"short decision summary\",\"action\":\"tool_name\",\"arguments\":{...}}. To finish: {\"action\":\"final\",\"answer\":{...}}. Do not emit private chain-of-thought, markdown or simulated observations. Use only actual tool observations. Tools run after your response. A final answer is not a tool. Available tools: [{\"name\": \"lookup_product\", \"description\": \"Return unit price in TWD. sku is exactly notebook, pen, ssd or keyboard; never invent product codes.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"enum\": [\"notebook\", \"pen\", \"ssd\", \"keyboard\"]}}, \"required\": [\"sku\"], \"additionalProperties\": false}}, {\"name\": \"check_inventory\", \"description\": \"Check requested quantity against stock; return available quantity.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"enum\": [\"notebook\", \"pen\", \"ssd\", \"keyboard\"]}, \"quantity\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"sku\", \"quantity\"], \"additionalProperties\": false}}, {\"name\": \"calculate_subtotal\", \"description\": \"Sum a basket of objects {sku, quantity}; does NOT check inventory.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"items\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"enum\": [\"notebook\", \"pen\", \"ssd\", \"keyboard\"]}, \"quantity\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"sku\", \"quantity\"], \"additionalProperties\": false}}}, \"required\": [\"items\"], \"additionalProperties\": false}}, {\"name\": \"apply_discount\", \"description\": \"STUDENT10 reduces merchandise subtotal by 10%; NONE gives no discount.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"subtotal\": {\"type\": \"number\", \"minimum\": 0}, \"code\": {\"type\": \"string\", \"enum\": [\"STUDENT10\", \"NONE\"]}}, \"required\": [\"subtotal\", \"code\"], \"additionalProperties\": false}}, {\"name\": \"quote_shipping\", \"description\": \"Shipping is free at discounted subtotal >=1000; otherwise Hsinchu=80, Taipei=60. Returns total payable.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"discounted_subtotal\": {\"type\": \"number\", \"minimum\": 0}, \"city\": {\"type\": \"string\", \"enum\": [\"Hsinchu\", \"Taipei\"]}}, \"required\": [\"discounted_subtotal\", \"city\"], \"additionalProperties\": false}}]\nWorked example 1 (different order from the evaluated tasks):\nUser: Buy one pen delivered to Taipei with code NONE.\nAssistant: {\"action\":\"lookup_product\",\"arguments\":{\"sku\":\"pen\"}}\nObservation: {\"sku\":\"pen\",\"unit_price\":30,\"currency\":\"TWD\"}\nAssistant: {\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"pen\",\"quantity\":1}]}}\nObservation: {\"subtotal\":30,\"currency\":\"TWD\"}\nAssistant: {\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":30,\"code\":\"NONE\"}}\nObservation: {\"discounted_subtotal\":30,\"discount\":0,\"code\":\"NONE\"}\nAssistant: {\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":30,\"city\":\"Taipei\"}}\nObservation: {\"shipping\":60,\"total\":90,\"currency\":\"TWD\"}\nAssistant: {\"action\":\"final\",\"answer\":{\"subtotal\":30,\"discounted_subtotal\":30,\"shipping\":60,\"total\":90}}\nWorked example 2:\nUser: Can I buy six SSDs?\nAssistant: {\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"ssd\",\"quantity\":6}}\nObservation: {\"sku\":\"ssd\",\"requested\":6,\"stock\":5,\"available_quantity\":5,\"fulfilled\":false}\nAssistant: {\"action\":\"final\",\"answer\":{\"available_quantity\":5,\"fulfilled\":false}}\nExamples end. Now solve the actual user request using its quantities, code and city.",
+  "steps": [
+    {
+      "step": 1,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"ssd\",\"quantity\":3}}\n{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"keyboard\",\"quantity\":4}}",
+      "seconds": 20.154215627990197,
+      "input_tokens": 986,
+      "output_tokens": 34,
+      "decision": {
+        "action": "check_inventory",
+        "arguments": {
+          "sku": "ssd",
+          "quantity": 3
+        }
+      },
+      "observation": {
+        "sku": "ssd",
+        "requested": 3,
+        "stock": 5,
+        "available_quantity": 3,
+        "fulfilled": true
+      }
+    },
+    {
+      "step": 2,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"keyboard\",\"quantity\":4}}",
+      "seconds": 15.550328528974205,
+      "input_tokens": 1065,
+      "output_tokens": 17,
+      "decision": {
+        "action": "check_inventory",
+        "arguments": {
+          "sku": "keyboard",
+          "quantity": 4
+        }
+      },
+      "observation": {
+        "sku": "keyboard",
+        "requested": 4,
+        "stock": 2,
+        "available_quantity": 2,
+        "fulfilled": false
+      }
+    },
+    {
+      "step": 3,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"ssd\",\"quantity\":3},{\"sku\":\"keyboard\",\"quantity\":2}]}}\n{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":3*100+2*150,\"code\":\"STUDENT10\"}}\n{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":(3*100+2*150)*(1-0.1),\"city\":\"Taipei\"}}",
+      "seconds": 44.78381078300299,
+      "input_tokens": 1126,
+      "output_tokens": 96,
+      "decision": {
+        "action": "calculate_subtotal",
+        "arguments": {
+          "items": [
+            {
+              "sku": "ssd",
+              "quantity": 3
+            },
+            {
+              "sku": "keyboard",
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "observation": {
+        "subtotal": 3900,
+        "currency": "TWD",
+        "items": [
+          {
+            "sku": "ssd",
+            "quantity": 3
+          },
+          {
+            "sku": "keyboard",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "step": 4,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":3900,\"code\":\"STUDENT10\"}}\n{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":3900*0.9,\"city\":\"Taipei\"}}",
+      "seconds": 28.640566389949527,
+      "input_tokens": 1280,
+      "output_tokens": 50,
+      "decision": {
+        "action": "apply_discount",
+        "arguments": {
+          "subtotal": 3900,
+          "code": "STUDENT10"
+        }
+      },
+      "observation": {
+        "discounted_subtotal": 3510.0,
+        "discount": 390.0,
+        "code": "STUDENT10"
+      }
+    },
+    {
+      "step": 5,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":3510.0,\"city\":\"Taipei\"}}",
+      "seconds": 21.720503155025654,
+      "input_tokens": 1376,
+      "output_tokens": 26,
+      "decision": {
+        "action": "quote_shipping",
+        "arguments": {
+          "discounted_subtotal": 3510.0,
+          "city": "Taipei"
+        }
+      },
+      "observation": {
+        "shipping": 0,
+        "total": 3510.0,
+        "currency": "TWD"
+      }
+    },
+    {
+      "step": 6,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"final\",\"answer\":{\"subtotal\":3900,\"discounted_subtotal\":3510.0,\"shipping\":0,\"total\":3510.0,\"purchased_quantities\":{\"ssd\":3,\"keyboard\":2}}}",
+      "seconds": 32.59476544597419,
+      "input_tokens": 1439,
+      "output_tokens": 54,
+      "decision": {
+        "action": "final",
+        "answer": {
+          "subtotal": 3900,
+          "discounted_subtotal": 3510.0,
+          "shipping": 0,
+          "total": 3510.0,
+          "purchased_quantities": {
+            "ssd": 3,
+            "keyboard": 2
+          }
+        }
+      }
+    }
+  ],
+  "final": {
+    "subtotal": 3900,
+    "discounted_subtotal": 3510.0,
+    "shipping": 0,
+    "total": 3510.0,
+    "purchased_quantities": {
+      "ssd": 3,
+      "keyboard": 2
+    }
+  },
+  "status": "finished",
+  "seconds": 163.48633301100926,
+  "llm_calls": 6
+}

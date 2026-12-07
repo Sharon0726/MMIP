@@ -1,0 +1,8 @@
+{
+  "executed": false,
+  "validation_error": {
+    "error": "IndentationError: unexpected indent (<unknown>, line 36)"
+  },
+  "source_trace": "results/traces/skill_codegen_checked.json",
+  "paused_by_user": true
+}

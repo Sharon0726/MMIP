@@ -1,9 +1,77 @@
 {
   "checks": {
-    "all_evidence_available": false
+    "24_text_runs": true,
+    "six_model_prompt_cells": true,
+    "both_tasks_have_success": true,
+    "five_functions_executed": true,
+    "each_task_has_two_phrasings": true,
+    "base_exposes_eight_functions": true,
+    "base_agent_stitches": true,
+    "online_acquisition_completion_verified": true,
+    "online_acquisition_and_processing": true,
+    "cache_five_hits": true,
+    "cache_preserves_answer": true,
+    "cache_faster": true,
+    "cache_key_invalidates": true,
+    "speech_roundtrip": true,
+    "voice_agent_uses_tool": true,
+    "voice_answer_matches_actual_image": true,
+    "codegen_completion_verified": true,
+    "two_skills_used": true,
+    "fourteen_choices_each_step": true,
+    "code_generated_after_skill": true,
+    "skill_observed_in_prior_model_turn": true,
+    "generated_program_executed": true,
+    "generated_mask_correct": true,
+    "generated_overlay_exists": true,
+    "generated_json_measurements_correct": true,
+    "generated_centroid_marker_visible": true,
+    "cpu_checks_pass": true,
+    "at_most_one_gpu": true,
+    "frozen_comparison_unchanged": true,
+    "supplemental_exactly_one_gpu": true,
+    "environment_161_passed": true,
+    "supplemental_gpu_initially_idle": true,
+    "supplemental_gpu_released": true
   },
   "details": {
-    "exception": "FileNotFoundError(2, 'No such file or directory')"
+    "selected_codegen_trace": "skill_codegen_161_20261207T072332_739083Z",
+    "generated_mask": {
+      "iou": 1.0,
+      "red_pixels": 8000,
+      "centroid": [
+        89.5,
+        99.5
+      ],
+      "folder": "generated/skill_codegen_161_20261207T072332_739083Z-step6"
+    },
+    "generated_reported_measurements": {
+      "red_pixels": 8000,
+      "centroid": [
+        89.5,
+        99.5
+      ]
+    },
+    "text_successes": 8,
+    "supplemental_runtime": {
+      "run_id": "skill_codegen_161_20261207T072332_739083Z",
+      "host": "161",
+      "hostname": "user-Altos-P130-F9",
+      "account": "shinyi",
+      "device": "cuda:0",
+      "dtype": "torch.float16",
+      "visible_devices": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0",
+      "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0",
+      "visible_device_count": 1,
+      "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+      "torch": "2.6.0+cu124",
+      "cuda": "12.4",
+      "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+      "start_unix": 1796628222.1417015,
+      "guard_log": "results/gpu_guard_161.jsonl",
+      "display_policy": "results/gdm_baseline_161.json",
+      "comparison_note": "Independent functional repair; not part of the 24 frozen CPU comparisons on 91."
+    }
   },
-  "passed": false
+  "passed": true
 }

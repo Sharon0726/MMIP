@@ -1,0 +1,40 @@
+[
+  {
+    "id": "stationery",
+    "expected": {
+      "subtotal": 420,
+      "discounted_subtotal": 378,
+      "shipping": 80,
+      "total": 458
+    },
+    "required": [
+      "lookup_product",
+      "calculate_subtotal",
+      "apply_discount",
+      "quote_shipping"
+    ],
+    "questions": [
+      "Quote 3 notebooks and 2 pens delivered to Hsinchu with STUDENT10. Look up both unit prices, calculate the merchandise subtotal, apply the discount, then get shipping. Final answer must include numeric subtotal, discounted_subtotal, shipping and total.",
+      "I need three notebooks plus two pens. What do I pay in Hsinchu after the student ten-percent code STUDENT10? Verify both catalog prices and use the pricing tools. Return numeric subtotal, discounted_subtotal, shipping and total."
+    ]
+  },
+  {
+    "id": "inventory",
+    "expected": {
+      "subtotal": 3900,
+      "discounted_subtotal": 3510,
+      "shipping": 0,
+      "total": 3510
+    },
+    "required": [
+      "check_inventory",
+      "calculate_subtotal",
+      "apply_discount",
+      "quote_shipping"
+    ],
+    "questions": [
+      "I request 3 ssd and 4 keyboard for Taipei, using STUDENT10. Check inventory for both products; buy only the available quantity of each, with no backorder. Calculate that basket and delivery. Final answer must contain numeric subtotal, discounted_subtotal, shipping, total and purchased quantities.",
+      "For Taipei, price a stock-limited purchase: three SSDs and four keyboards requested. Use check_inventory for each and reduce any shortage to available stock; apply STUDENT10 and shipping to the purchasable basket. Return numeric subtotal, discounted_subtotal, shipping, total and purchased quantities."
+    ]
+  }
+]

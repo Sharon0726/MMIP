@@ -1,3 +1,50 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:17px/1.65 'Noto Sans CJK TC','Noto Sans',sans-serif;margin:42px;color:#193047;background:#f5f7fa}h1,h2{color:#073d66}main{max-width:1120px;margin:auto}section{background:white;padding:25px 32px;margin:22px 0;border:1px solid #d9e1e8;border-radius:10px}pre{font:14px/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}.tag{color:#725200;background:#fff5cd;padding:8px}a{color:#005b97}</style><main><h1>作業一｜兩個模型 × 三種提示</h1><section><pre>{
-  &quot;status&quot;: &quot;GPU experiments pending&quot;
-}</pre></section></main></html>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:17px/1.65 'Noto Sans CJK TC','Noto Sans',sans-serif;margin:42px;color:#193047;background:#f5f7fa}h1,h2{color:#073d66}main{max-width:1120px;margin:auto}section{background:white;padding:25px 32px;margin:22px 0;border:1px solid #d9e1e8;border-radius:10px}pre{font:14px/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}.tag{color:#725200;background:#fff5cd;padding:8px}a{color:#005b97}</style><main><h1>作業一｜兩個模型 × 三種提示</h1><section><pre>[
+  {
+    &quot;model&quot;: &quot;Qwen2.5-3B-Instruct&quot;,
+    &quot;prompt&quot;: &quot;zero_shot&quot;,
+    &quot;runs&quot;: 4,
+    &quot;successes&quot;: 0,
+    &quot;mean_seconds&quot;: 441.389,
+    &quot;tool_errors&quot;: 13
+  },
+  {
+    &quot;model&quot;: &quot;Qwen2.5-3B-Instruct&quot;,
+    &quot;prompt&quot;: &quot;few_shot&quot;,
+    &quot;runs&quot;: 4,
+    &quot;successes&quot;: 0,
+    &quot;mean_seconds&quot;: 682.428,
+    &quot;tool_errors&quot;: 0
+  },
+  {
+    &quot;model&quot;: &quot;Qwen2.5-3B-Instruct&quot;,
+    &quot;prompt&quot;: &quot;plan_verify&quot;,
+    &quot;runs&quot;: 4,
+    &quot;successes&quot;: 0,
+    &quot;mean_seconds&quot;: 259.95,
+    &quot;tool_errors&quot;: 8
+  },
+  {
+    &quot;model&quot;: &quot;Qwen3-4B&quot;,
+    &quot;prompt&quot;: &quot;zero_shot&quot;,
+    &quot;runs&quot;: 4,
+    &quot;successes&quot;: 3,
+    &quot;mean_seconds&quot;: 213.747,
+    &quot;tool_errors&quot;: 0
+  },
+  {
+    &quot;model&quot;: &quot;Qwen3-4B&quot;,
+    &quot;prompt&quot;: &quot;few_shot&quot;,
+    &quot;runs&quot;: 4,
+    &quot;successes&quot;: 1,
+    &quot;mean_seconds&quot;: 208.292,
+    &quot;tool_errors&quot;: 0
+  },
+  {
+    &quot;model&quot;: &quot;Qwen3-4B&quot;,
+    &quot;prompt&quot;: &quot;plan_verify&quot;,
+    &quot;runs&quot;: 4,
+    &quot;successes&quot;: 4,
+    &quot;mean_seconds&quot;: 160.613,
+    &quot;tool_errors&quot;: 0
+  }
+]</pre></section></main></html>

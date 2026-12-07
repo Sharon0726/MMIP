@@ -1,0 +1,21 @@
+{
+  "hostname": "user-Altos-P130-F9",
+  "explanation": "Observed OS greeter only; no human compute/graphics processes are exempt. PID/start-time/UID/executable must all match.",
+  "processes": {
+    "1232": {
+      "uid": 128,
+      "owner": "gdm",
+      "argv0": "/usr/lib/xorg/Xorg",
+      "start_ticks": "368",
+      "max_memory_mib": 80
+    },
+    "1308": {
+      "uid": 128,
+      "owner": "gdm",
+      "argv0": "/usr/bin/gnome-shell",
+      "start_ticks": "493",
+      "max_memory_mib": 16
+    }
+  },
+  "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0"
+}

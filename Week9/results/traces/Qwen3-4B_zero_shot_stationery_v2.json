@@ -1,0 +1,388 @@
+{
+  "run_id": "Qwen3-4B_zero_shot_stationery_v2",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "style": "zero_shot",
+  "question": "I need three notebooks plus two pens. What do I pay in Hsinchu after the student ten-percent code STUDENT10? Verify both catalog prices and use the pricing tools. Return numeric subtotal, discounted_subtotal, shipping and total.",
+  "menu": [
+    {
+      "name": "lookup_product",
+      "description": "Return unit price in TWD. sku is exactly notebook, pen, ssd or keyboard; never invent product codes.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "notebook",
+              "pen",
+              "ssd",
+              "keyboard"
+            ]
+          }
+        },
+        "required": [
+          "sku"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "check_inventory",
+      "description": "Check requested quantity against stock; return available quantity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "enum": [
+              "notebook",
+              "pen",
+              "ssd",
+              "keyboard"
+            ]
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "calculate_subtotal",
+      "description": "Sum a basket of objects {sku, quantity}; does NOT check inventory.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "properties": {
+                "sku": {
+                  "type": "string",
+                  "enum": [
+                    "notebook",
+                    "pen",
+                    "ssd",
+                    "keyboard"
+                  ]
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "sku",
+                "quantity"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "apply_discount",
+      "description": "STUDENT10 reduces merchandise subtotal by 10%; NONE gives no discount.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "subtotal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "STUDENT10",
+              "NONE"
+            ]
+          }
+        },
+        "required": [
+          "subtotal",
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "quote_shipping",
+      "description": "Shipping is free at discounted subtotal >=1000; otherwise Hsinchu=80, Taipei=60. Returns total payable.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "discounted_subtotal": {
+            "type": "number",
+            "minimum": 0
+          },
+          "city": {
+            "type": "string",
+            "enum": [
+              "Hsinchu",
+              "Taipei"
+            ]
+          }
+        },
+        "required": [
+          "discounted_subtotal",
+          "city"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "system_prompt": "You are a local ReAct agent. Return exactly one JSON object per turn. For a tool: {\"reason\":\"short decision summary\",\"action\":\"tool_name\",\"arguments\":{...}}. To finish: {\"action\":\"final\",\"answer\":{...}}. Do not emit private chain-of-thought, markdown or simulated observations. Use only actual tool observations. Tools run after your response. A final answer is not a tool. Available tools: [{\"name\": \"lookup_product\", \"description\": \"Return unit price in TWD. sku is exactly notebook, pen, ssd or keyboard; never invent product codes.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"enum\": [\"notebook\", \"pen\", \"ssd\", \"keyboard\"]}}, \"required\": [\"sku\"], \"additionalProperties\": false}}, {\"name\": \"check_inventory\", \"description\": \"Check requested quantity against stock; return available quantity.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"enum\": [\"notebook\", \"pen\", \"ssd\", \"keyboard\"]}, \"quantity\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"sku\", \"quantity\"], \"additionalProperties\": false}}, {\"name\": \"calculate_subtotal\", \"description\": \"Sum a basket of objects {sku, quantity}; does NOT check inventory.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"items\": {\"type\": \"array\", \"minItems\": 1, \"items\": {\"type\": \"object\", \"properties\": {\"sku\": {\"type\": \"string\", \"enum\": [\"notebook\", \"pen\", \"ssd\", \"keyboard\"]}, \"quantity\": {\"type\": \"integer\", \"minimum\": 0}}, \"required\": [\"sku\", \"quantity\"], \"additionalProperties\": false}}}, \"required\": [\"items\"], \"additionalProperties\": false}}, {\"name\": \"apply_discount\", \"description\": \"STUDENT10 reduces merchandise subtotal by 10%; NONE gives no discount.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"subtotal\": {\"type\": \"number\", \"minimum\": 0}, \"code\": {\"type\": \"string\", \"enum\": [\"STUDENT10\", \"NONE\"]}}, \"required\": [\"subtotal\", \"code\"], \"additionalProperties\": false}}, {\"name\": \"quote_shipping\", \"description\": \"Shipping is free at discounted subtotal >=1000; otherwise Hsinchu=80, Taipei=60. Returns total payable.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"discounted_subtotal\": {\"type\": \"number\", \"minimum\": 0}, \"city\": {\"type\": \"string\", \"enum\": [\"Hsinchu\", \"Taipei\"]}}, \"required\": [\"discounted_subtotal\", \"city\"], \"additionalProperties\": false}}]\nSelect the next useful action from the tool menu using the observed results.",
+  "steps": [
+    {
+      "step": 1,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"lookup_product\",\"arguments\":{\"sku\":\"notebook\"}},{\"action\":\"lookup_product\",\"arguments\":{\"sku\":\"pen\"}},{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"notebook\",\"quantity\":3},{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"pen\",\"quantity\":2}}},{\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"notebook\",\"quantity\":3},{\"sku\":\"pen\",\"quantity\":2}]}}},{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":1200,\"code\":\"STUDENT10\"}},{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":1080,\"city\":\"Hsinchu\"}}",
+      "seconds": 58.73572997096926,
+      "input_tokens": 685,
+      "output_tokens": 133,
+      "decision": {
+        "action": "lookup_product",
+        "arguments": {
+          "sku": "notebook"
+        }
+      },
+      "observation": {
+        "sku": "notebook",
+        "unit_price": 120,
+        "currency": "TWD"
+      }
+    },
+    {
+      "step": 2,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"lookup_product\",\"arguments\":{\"sku\":\"pen\"}},{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"pen\",\"quantity\":2}}},{\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"notebook\",\"quantity\":3},{\"sku\":\"pen\",\"quantity\":2}]}}},{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":1200,\"code\":\"STUDENT10\"}},{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":1080,\"city\":\"Hsinchu\"}}}",
+      "seconds": 47.27973848202964,
+      "input_tokens": 854,
+      "output_tokens": 105,
+      "decision": {
+        "action": "lookup_product",
+        "arguments": {
+          "sku": "pen"
+        }
+      },
+      "observation": {
+        "sku": "pen",
+        "unit_price": 30,
+        "currency": "TWD"
+      }
+    },
+    {
+      "step": 3,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"notebook\",\"quantity\":3}},{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"pen\",\"quantity\":2}}},{\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"notebook\",\"quantity\":3},{\"sku\":\"pen\",\"quantity\":2}]}}},{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":1200,\"code\":\"STUDENT10\"}},{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":1080,\"city\":\"Hsinchu\"}}}",
+      "seconds": 51.35279906599317,
+      "input_tokens": 993,
+      "output_tokens": 110,
+      "decision": {
+        "action": "check_inventory",
+        "arguments": {
+          "sku": "notebook",
+          "quantity": 3
+        }
+      },
+      "observation": {
+        "sku": "notebook",
+        "requested": 3,
+        "stock": 20,
+        "available_quantity": 3,
+        "fulfilled": true
+      }
+    },
+    {
+      "step": 4,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"check_inventory\",\"arguments\":{\"sku\":\"pen\",\"quantity\":2}}},{\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"notebook\",\"quantity\":3},{\"sku\":\"pen\",\"quantity\":2}]}}},{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":1200,\"code\":\"STUDENT10\"}},{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":1080,\"city\":\"Hsinchu\"}}}",
+      "seconds": 47.254323225992266,
+      "input_tokens": 1149,
+      "output_tokens": 93,
+      "decision": {
+        "action": "check_inventory",
+        "arguments": {
+          "sku": "pen",
+          "quantity": 2
+        }
+      },
+      "observation": {
+        "sku": "pen",
+        "requested": 2,
+        "stock": 50,
+        "available_quantity": 2,
+        "fulfilled": true
+      }
+    },
+    {
+      "step": 5,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"calculate_subtotal\",\"arguments\":{\"items\":[{\"sku\":\"notebook\",\"quantity\":3},{\"sku\":\"pen\",\"quantity\":2}]}}},{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":1200,\"code\":\"STUDENT10\"}},{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":1080,\"city\":\"Hsinchu\"}}}",
+      "seconds": 41.64315614296356,
+      "input_tokens": 1287,
+      "output_tokens": 77,
+      "decision": {
+        "action": "calculate_subtotal",
+        "arguments": {
+          "items": [
+            {
+              "sku": "notebook",
+              "quantity": 3
+            },
+            {
+              "sku": "pen",
+              "quantity": 2
+            }
+          ]
+        }
+      },
+      "observation": {
+        "subtotal": 420,
+        "currency": "TWD",
+        "items": [
+          {
+            "sku": "notebook",
+            "quantity": 3
+          },
+          {
+            "sku": "pen",
+            "quantity": 2
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"apply_discount\",\"arguments\":{\"subtotal\":420,\"code\":\"STUDENT10\"}},{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":378,\"city\":\"Hsinchu\"}}}",
+      "seconds": 30.415633380005602,
+      "input_tokens": 1421,
+      "output_tokens": 46,
+      "decision": {
+        "action": "apply_discount",
+        "arguments": {
+          "subtotal": 420,
+          "code": "STUDENT10"
+        }
+      },
+      "observation": {
+        "discounted_subtotal": 378.0,
+        "discount": 42.0,
+        "code": "STUDENT10"
+      }
+    },
+    {
+      "step": 7,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"quote_shipping\",\"arguments\":{\"discounted_subtotal\":378,\"city\":\"Hsinchu\"}}}",
+      "seconds": 23.232305659970734,
+      "input_tokens": 1511,
+      "output_tokens": 25,
+      "decision": {
+        "action": "quote_shipping",
+        "arguments": {
+          "discounted_subtotal": 378,
+          "city": "Hsinchu"
+        }
+      },
+      "observation": {
+        "shipping": 80,
+        "total": 458,
+        "currency": "TWD"
+      }
+    },
+    {
+      "step": 8,
+      "available_actions": [
+        "lookup_product",
+        "check_inventory",
+        "calculate_subtotal",
+        "apply_discount",
+        "quote_shipping"
+      ],
+      "raw_response": "{\"action\":\"final\",\"answer\":{\"subtotal\":420,\"discounted_subtotal\":378,\"shipping\":80,\"total\":458,\"currency\":\"TWD\"}}}",
+      "seconds": 30.612065980036277,
+      "input_tokens": 1571,
+      "output_tokens": 40,
+      "decision": {
+        "action": "final",
+        "answer": {
+          "subtotal": 420,
+          "discounted_subtotal": 378,
+          "shipping": 80,
+          "total": 458,
+          "currency": "TWD"
+        }
+      }
+    }
+  ],
+  "final": {
+    "subtotal": 420,
+    "discounted_subtotal": 378,
+    "shipping": 80,
+    "total": 458,
+    "currency": "TWD"
+  },
+  "status": "finished",
+  "seconds": 330.57942203996936,
+  "llm_calls": 8
+}

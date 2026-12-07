@@ -33,7 +33,7 @@ def run_text(model):
    for v,q in enumerate(task["questions"]):
     rid=model.split("/")[-1]+"_"+style+"_"+task["id"]+"_v"+str(v+1)
     dest=ROOT/"results/traces"/(rid+".json")
-    if dest.exists() and json.loads(dest.read_text()).get("status")=="finished":trace=json.loads(dest.read_text())
+    if dest.exists() and json.loads(dest.read_text()).get("status") in ["finished","max_steps"] and "seconds" in json.loads(dest.read_text()):trace=json.loads(dest.read_text())
     else:trace=Agent(llm,T,style).run(q,rid,max_steps=11)
     row={"model":model,"style":style,"task":task["id"],"variant":v+1,"run_id":rid,"seconds":trace["seconds"],**score(trace,task)}
     rows.append(row);dump(ROOT/"results"/(model.split("/")[-1]+"_scores.json"),rows)

@@ -1,0 +1,49 @@
+{
+  "checks": {
+    "sandbox_read_write": true,
+    "sandbox_restricts_imports": true,
+    "sandbox_restricts_output_path": true,
+    "audited_gdm_baseline_accepted": true,
+    "display_rejects_changed_uid": true,
+    "display_rejects_changed_owner": true,
+    "display_rejects_changed_argv0": true,
+    "display_rejects_changed_start_ticks": true,
+    "display_rejects_excess_memory": true,
+    "original_guard_regressions_pass": true,
+    "display_baseline_rejects_other_gpu": true,
+    "gpu_telemetry_readable": true
+  },
+  "passed": true,
+  "sandbox_execution": {
+    "returncode": 0,
+    "stdout": "{\"width\": 320, \"height\": 240}\n",
+    "stderr": "",
+    "program": "generated/environment_161_1796627440/program.py",
+    "files": [
+      "generated/environment_161_1796627440/input_copy.png"
+    ],
+    "sandbox": "bubblewrap; network disabled; input read-only; isolated output; CPU/memory/time limits"
+  },
+  "guard_regression_output": "GPU status unavailable; no job started. Retrying in 60 seconds.\nNo verified uncontested idle GPU; retrying in 60 seconds.\nNo verified uncontested idle GPU; retrying in 60 seconds.\n.....\n----------------------------------------------------------------------\nRan 5 tests in 0.003s\n\nOK\n",
+  "telemetry_snapshot": [
+    {
+      "pci": "0000:01:00.0",
+      "uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0",
+      "index": 0,
+      "memory_mib": 70,
+      "reserved_mib": 312,
+      "utilization": 0,
+      "busy": false,
+      "process_pids": [],
+      "source": "NVML per PCI device"
+    }
+  ],
+  "versions": {
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "transformers": "4.57.6",
+    "opencv": "5.1.0",
+    "numpy": "2.2.6"
+  }
+}

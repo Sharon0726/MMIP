@@ -1,0 +1,11 @@
+{
+  "returncode": 0,
+  "stdout": "{\"red_pixels\": 2040000, \"centroid\": [89.5, 99.5]}\n",
+  "stderr": "",
+  "program": "generated/skill_codegen_161_20261207T071642_208462Z-step6/program.py",
+  "files": [
+    "generated/skill_codegen_161_20261207T071642_208462Z-step6/mask.png",
+    "generated/skill_codegen_161_20261207T071642_208462Z-step6/overlay.png"
+  ],
+  "sandbox": "bubblewrap; network disabled; input read-only; isolated output; CPU/memory/time limits"
+}

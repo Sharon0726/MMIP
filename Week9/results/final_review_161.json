@@ -1,0 +1,21 @@
+{
+  "reviewed_at_utc": "2026-12-07T07:27:10.755452+00:00",
+  "checked_on_host": "161",
+  "account": "shinyi",
+  "functional_checks_passed": 33,
+  "functional_checks_total": 33,
+  "visual_review": "Six full browser screenshots and generated overlay inspected locally after rendering on 161; legible Traditional Chinese, no clipped content or missing image artifacts.",
+  "screenshots_sha256": {
+    "cache_evidence.png": "23ab7912342f5d63d228b66eca5aaa15fd0d8d8845686f8942bbd5cb12f4721e",
+    "skill_evidence.png": "80dc4de649d63e9019a00e90f0ee225db285b41906a7c5e617a82c62661c597a",
+    "model_comparison.png": "227986e7a36bf18b58e0ec1d1ab863cd83b5d40b764c28ef42180ca93fbde861",
+    "text_functions.png": "b949a2d3a352a2c9d0e32d22a20d348bb66710a038aed113ad3c8cbabc89d412",
+    "voice_evidence.png": "479511cc1696efbf1f61fe26ad8255baeeea7f0fa889588e6d1c672e62b8d91b",
+    "image_functions.png": "7f3360875e315665d3e7306d79e1fd080f74f2984918fe2f1e5b385f3e59327d"
+  },
+  "github_changes_scope": "Week9 only",
+  "automation": "off by user instruction",
+  "source_91_preserved": true,
+  "gpu_released": true,
+  "final_selected_trace": "skill_codegen_161_20261207T072332_739083Z"
+}

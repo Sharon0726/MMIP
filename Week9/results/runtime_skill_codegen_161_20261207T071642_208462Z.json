@@ -1,0 +1,19 @@
+{
+  "run_id": "skill_codegen_161_20261207T071642_208462Z",
+  "host": "161",
+  "hostname": "user-Altos-P130-F9",
+  "account": "shinyi",
+  "device": "cuda:0",
+  "dtype": "torch.float16",
+  "visible_devices": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0",
+  "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0",
+  "visible_device_count": 1,
+  "gpu_name": "NVIDIA GeForce RTX 4060 Ti",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "start_unix": 1796627815.4835093,
+  "guard_log": "results/gpu_guard_161.jsonl",
+  "display_policy": "results/gdm_baseline_161.json",
+  "comparison_note": "Independent functional repair; not part of the 24 frozen CPU comparisons on 91."
+}

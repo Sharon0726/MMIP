@@ -1,0 +1,16 @@
+{
+  "reason": "Preserved original multimodal attempt: unsupported action names and unverified final claims. Recovery uses explicit completion checks and unambiguous skill-name normalization; frozen 24 text comparisons are untouched.",
+  "source_commit": "72eac1ea03e7f1324b9dd3ebae41bf4bf3ce9882",
+  "traces": [
+    "image_acquisition",
+    "cache_disabled",
+    "cache_enabled_miss",
+    "cache_hit_0",
+    "cache_hit_1",
+    "cache_hit_2",
+    "cache_hit_3",
+    "cache_hit_4",
+    "voice_conversation",
+    "skill_codegen"
+  ]
+}

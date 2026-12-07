@@ -1,0 +1,31 @@
+{
+  "synthetic_input": true,
+  "reference_command": "Please inspect the image data slash boat one dot jpg and tell me its width and height.",
+  "input_tts": {
+    "path": "results/audio/user_command.wav",
+    "text": "Please inspect the image data slash boat one dot jpg and tell me its width and height.",
+    "seconds": 5.143,
+    "engine": "Piper en_US-lessac-medium CPU",
+    "sha256": "f3869badf5e1d1120b67e2f1411f727b755fa72c1a36288070a8d9ee4f79e45b"
+  },
+  "stt": {
+    "text": "Please inspect the image data slash boat1.jpg and tell me it's width and height.",
+    "language": "en",
+    "engine": "faster-whisper base.en CPU"
+  },
+  "agent_trace": "results/traces/voice_conversation.json",
+  "agent_answer": "The image data/boat1.jpg has a width of 3888 pixels and a height of 2592 pixels.",
+  "response_tts": {
+    "path": "results/audio/agent_reply.wav",
+    "text": "The image data/boat1.jpg has a width of 3888 pixels and a height of 2592 pixels.",
+    "seconds": 8.522,
+    "engine": "Piper en_US-lessac-medium CPU",
+    "sha256": "e079e51b20e58173c066fb5e701ea4b918d421243613577f1bfdc90e4eea8fcb"
+  },
+  "response_stt": {
+    "text": "The image data slash boat1.jpg has a width of 3,888 pixels and a height of 2,592 pixels.",
+    "language": "en",
+    "engine": "faster-whisper base.en CPU"
+  },
+  "completion_verified": true
+}

@@ -1,3 +1,58 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:17px/1.65 'Noto Sans CJK TC','Noto Sans',sans-serif;margin:42px;color:#193047;background:#f5f7fa}h1,h2{color:#073d66}main{max-width:1120px;margin:auto}section{background:white;padding:25px 32px;margin:22px 0;border:1px solid #d9e1e8;border-radius:10px}pre{font:14px/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}.tag{color:#725200;background:#fff5cd;padding:8px}a{color:#005b97}</style><main><h1>作業二｜快取前後實測</h1><section><pre>{
-  &quot;status&quot;: &quot;pending&quot;
+  &quot;question&quot;: &quot;Match data/boat1.jpg with data/boat2.jpg, stitch them into results/images/cache_panorama.png, and return the actual panorama path and inlier count.&quot;,
+  &quot;completion_contract&quot;: {
+    &quot;calls&quot;: [
+      {
+        &quot;name&quot;: &quot;match_features&quot;
+      },
+      {
+        &quot;name&quot;: &quot;stitch_images&quot;
+      }
+    ],
+    &quot;files&quot;: [
+      &quot;results/images/cache_panorama.png&quot;
+    ],
+    &quot;answer_includes&quot;: [
+      &quot;results/images/cache_panorama.png&quot;
+    ],
+    &quot;answer_from_tools&quot;: [
+      {
+        &quot;name&quot;: &quot;stitch_images&quot;,
+        &quot;fields&quot;: [
+          &quot;inliers&quot;
+        ]
+      }
+    ]
+  },
+  &quot;disabled_seconds&quot;: 89.40770696400432,
+  &quot;disabled_llm_calls&quot;: 2,
+  &quot;enabled_miss_seconds&quot;: 86.48302945896285,
+  &quot;enabled_miss_llm_calls&quot;: 2,
+  &quot;hit_seconds&quot;: [
+    0.03316249599447474,
+    0.031597819994203746,
+    0.0315136979916133,
+    0.031152581970673054,
+    0.030964623030740768
+  ],
+  &quot;hit_flags&quot;: [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  &quot;hit_llm_calls&quot;: [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  &quot;same_answer_all_hits&quot;: true,
+  &quot;disabled_vs_miss_same_answer&quot;: true,
+  &quot;speedup_vs_disabled&quot;: 2837.1061684921356,
+  &quot;question_change_invalidates&quot;: true,
+  &quot;key&quot;: &quot;b32d363f1cc665419ff657f039745e01d26cc3eeb988b1bc21a252ab2e90db50&quot;,
+  &quot;recovery_note&quot;: &quot;Original failed non-cache runs retained in results/multimodal_v2_attempt.&quot;
 }</pre></section></main></html>

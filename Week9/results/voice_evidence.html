@@ -1,15 +1,31 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><style>body{font:17px/1.65 'Noto Sans CJK TC','Noto Sans',sans-serif;margin:42px;color:#193047;background:#f5f7fa}h1,h2{color:#073d66}main{max-width:1120px;margin:auto}section{background:white;padding:25px 32px;margin:22px 0;border:1px solid #d9e1e8;border-radius:10px}pre{font:14px/1.5 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f8;padding:18px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:9px;text-align:left}.tag{color:#725200;background:#fff5cd;padding:8px}a{color:#005b97}</style><main><h1>作業二｜語音輸入與回覆</h1><section><pre>{
-  &quot;reference&quot;: &quot;Please inspect the image and tell me its width and height.&quot;,
-  &quot;tts&quot;: {
-    &quot;path&quot;: &quot;results/audio/smoke_command.wav&quot;,
-    &quot;text&quot;: &quot;Please inspect the image and tell me its width and height.&quot;,
-    &quot;seconds&quot;: 2.879,
+  &quot;synthetic_input&quot;: true,
+  &quot;reference_command&quot;: &quot;Please inspect the image data slash boat one dot jpg and tell me its width and height.&quot;,
+  &quot;input_tts&quot;: {
+    &quot;path&quot;: &quot;results/audio/user_command.wav&quot;,
+    &quot;text&quot;: &quot;Please inspect the image data slash boat one dot jpg and tell me its width and height.&quot;,
+    &quot;seconds&quot;: 5.143,
     &quot;engine&quot;: &quot;Piper en_US-lessac-medium CPU&quot;,
-    &quot;sha256&quot;: &quot;3cc09492fcf574c787aabcf1cd3582f4ff41da53bf7f7a0a846c75342a94b205&quot;
+    &quot;sha256&quot;: &quot;f3869badf5e1d1120b67e2f1411f727b755fa72c1a36288070a8d9ee4f79e45b&quot;
   },
   &quot;stt&quot;: {
-    &quot;text&quot;: &quot;Please inspect the image and tell me its width and height.&quot;,
+    &quot;text&quot;: &quot;Please inspect the image data slash boat1.jpg and tell me it&#x27;s width and height.&quot;,
     &quot;language&quot;: &quot;en&quot;,
     &quot;engine&quot;: &quot;faster-whisper base.en CPU&quot;
-  }
+  },
+  &quot;agent_trace&quot;: &quot;results/traces/voice_conversation.json&quot;,
+  &quot;agent_answer&quot;: &quot;The image data/boat1.jpg has a width of 3888 pixels and a height of 2592 pixels.&quot;,
+  &quot;response_tts&quot;: {
+    &quot;path&quot;: &quot;results/audio/agent_reply.wav&quot;,
+    &quot;text&quot;: &quot;The image data/boat1.jpg has a width of 3888 pixels and a height of 2592 pixels.&quot;,
+    &quot;seconds&quot;: 8.522,
+    &quot;engine&quot;: &quot;Piper en_US-lessac-medium CPU&quot;,
+    &quot;sha256&quot;: &quot;e079e51b20e58173c066fb5e701ea4b918d421243613577f1bfdc90e4eea8fcb&quot;
+  },
+  &quot;response_stt&quot;: {
+    &quot;text&quot;: &quot;The image data slash boat1.jpg has a width of 3,888 pixels and a height of 2,592 pixels.&quot;,
+    &quot;language&quot;: &quot;en&quot;,
+    &quot;engine&quot;: &quot;faster-whisper base.en CPU&quot;
+  },
+  &quot;completion_verified&quot;: true
 }</pre></section></main></html>

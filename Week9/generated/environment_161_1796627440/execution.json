@@ -1,0 +1,10 @@
+{
+  "returncode": 0,
+  "stdout": "{\"width\": 320, \"height\": 240}\n",
+  "stderr": "",
+  "program": "generated/environment_161_1796627440/program.py",
+  "files": [
+    "generated/environment_161_1796627440/input_copy.png"
+  ],
+  "sandbox": "bubblewrap; network disabled; input read-only; isolated output; CPU/memory/time limits"
+}

@@ -1,0 +1,55 @@
+{"time": 1796627799.0553586, "event": "poll", "gpus": [{"pci": "0000:01:00.0", "uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "index": 0, "memory_mib": 71, "reserved_mib": 312, "utilization": 0, "busy": false, "process_pids": [], "source": "NVML per PCI device"}]}
+{"time": 1796627802.077399, "event": "acquired", "gpu": {"pci": "0000:01:00.0", "uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "index": 0, "memory_mib": 71, "reserved_mib": 312, "utilization": 0, "busy": false, "process_pids": [], "source": "NVML per PCI device"}, "command": ["/home/shinyi/MMIP_Week9_20261207/.venv/bin/python", "/home/shinyi/MMIP_Week9_20261207/Week9/scripts/run_skill_repair_161.py"]}
+{"time": 1796627807.1108286, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": []}
+{"time": 1796627812.143709, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627817.1759982, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627822.208042, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627827.2400467, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627832.254274, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627837.2871034, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627842.3203502, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627847.3531463, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627852.3859937, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627857.4188151, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627862.4516697, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627867.4845145, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627872.5099885, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627877.5427556, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627882.5550256, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627887.5650356, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627892.5760362, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627897.587009, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627902.619805, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627907.6289756, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627912.6610742, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627917.693054, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627922.725878, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627927.7580206, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627932.7900198, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627937.8220444, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627942.8541825, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627947.8870668, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627952.919919, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627957.9527314, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627962.9849887, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627967.9960601, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2844145]}
+{"time": 1796627973.0212793, "event": "released", "returncode": 2, "retry": false}
+{"time": 1796628209.6060402, "event": "poll", "gpus": [{"pci": "0000:01:00.0", "uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "index": 0, "memory_mib": 71, "reserved_mib": 312, "utilization": 0, "busy": false, "process_pids": [], "source": "NVML per PCI device"}]}
+{"time": 1796628212.616549, "event": "acquired", "gpu": {"pci": "0000:01:00.0", "uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "index": 0, "memory_mib": 71, "reserved_mib": 312, "utilization": 0, "busy": false, "process_pids": [], "source": "NVML per PCI device"}, "command": ["/home/shinyi/MMIP_Week9_20261207/.venv/bin/python", "/home/shinyi/MMIP_Week9_20261207/Week9/scripts/run_skill_repair_161.py"]}
+{"time": 1796628217.6305494, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628222.6430628, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628227.652035, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628232.664844, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628237.6776898, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628242.6905682, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628247.7035055, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628252.7163687, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628257.7301111, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628262.743829, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628267.7573817, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628272.7703397, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628277.7831678, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628282.7959917, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628287.8087976, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628292.8216481, "event": "monitor", "gpu_uuid": "GPU-2ce1b9f3-49c6-09eb-eaf4-c01d4cc512b0", "process_pids": [2845098]}
+{"time": 1796628297.8263533, "event": "released", "returncode": 0, "retry": false}

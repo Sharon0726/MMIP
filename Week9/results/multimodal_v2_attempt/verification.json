@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "24_text_runs": true,
+    "six_model_prompt_cells": true,
+    "both_tasks_have_success": true,
+    "five_functions_executed": true,
+    "each_task_has_two_phrasings": true,
+    "base_exposes_eight_functions": true,
+    "base_agent_stitches": true,
+    "online_acquisition_and_processing": false,
+    "cache_five_hits": false,
+    "cache_preserves_answer": true,
+    "cache_faster": true,
+    "cache_key_invalidates": true,
+    "speech_roundtrip": true,
+    "voice_agent_uses_tool": false,
+    "two_skills_used": false,
+    "fourteen_choices_each_step": true,
+    "all_evidence_available": false
+  },
+  "details": {
+    "exception": "ValueError(\"'skill:image-quality-audit' is not in list\")"
+  },
+  "passed": false
+}

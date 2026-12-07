@@ -1,0 +1,58 @@
+{
+  "question": "Match data/boat1.jpg with data/boat2.jpg, stitch them into results/images/cache_panorama.png, and return the actual panorama path and inlier count.",
+  "completion_contract": {
+    "calls": [
+      {
+        "name": "match_features"
+      },
+      {
+        "name": "stitch_images"
+      }
+    ],
+    "files": [
+      "results/images/cache_panorama.png"
+    ],
+    "answer_includes": [
+      "results/images/cache_panorama.png"
+    ],
+    "answer_from_tools": [
+      {
+        "name": "stitch_images",
+        "fields": [
+          "inliers"
+        ]
+      }
+    ]
+  },
+  "disabled_seconds": 89.40770696400432,
+  "disabled_llm_calls": 2,
+  "enabled_miss_seconds": 86.48302945896285,
+  "enabled_miss_llm_calls": 2,
+  "hit_seconds": [
+    0.03316249599447474,
+    0.031597819994203746,
+    0.0315136979916133,
+    0.031152581970673054,
+    0.030964623030740768
+  ],
+  "hit_flags": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "hit_llm_calls": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "same_answer_all_hits": true,
+  "disabled_vs_miss_same_answer": true,
+  "speedup_vs_disabled": 2837.1061684921356,
+  "question_change_invalidates": true,
+  "key": "b32d363f1cc665419ff657f039745e01d26cc3eeb988b1bc21a252ab2e90db50",
+  "recovery_note": "Original failed non-cache runs retained in results/multimodal_v2_attempt."
+}

@@ -45,8 +45,8 @@ def parse_action(raw):
  if not isinstance(obj,dict) or "action" not in obj:raise ValueError("Missing action")
  return obj
 class Agent:
- def __init__(self,llm,registry,style="zero_shot",skills=False):
-  self.llm=llm;self.registry=registry;self.style=style;self.skills=skills
+ def __init__(self,llm,registry,style="zero_shot",skills=False,completion_contract=None):
+  self.llm=llm;self.registry=registry;self.style=style;self.skills=skills;self.completion_contract=completion_contract
  def menu(self):
   menu=self.registry.menu()
   if self.skills:
@@ -58,8 +58,10 @@ class Agent:
   menu=self.menu()
   system='You are a local ReAct agent. Return exactly one JSON object per turn. For a tool: {"reason":"short decision summary","action":"tool_name","arguments":{...}}. To finish: {"action":"final","answer":{...}}. Do not emit private chain-of-thought, markdown or simulated observations. Use only actual tool observations. Tools run after your response. A final answer is not a tool. Available tools: '+json.dumps(menu,ensure_ascii=False)+"\n"+STYLES[self.style]
   if self.skills:system+=" Read an appropriate Skill before a multi-step image workflow. Every decision has access to all 2 Skills, 11 Functions, and generate_code."
+  if self.completion_contract:
+   system+=" Completion requires actual observed execution, not a plausible answer. The validator will reject premature final responses. Requirements: "+json.dumps(self.completion_contract)+" Action must be an exact menu name, e.g. inspect_image or skill:image-quality-audit; never use the generic names tool or skill."
   messages=[{"role":"system","content":system},{"role":"user","content":question}]
-  trace={"run_id":run_id,"model":self.llm.id,"revision":self.llm.revision,"device":self.llm.device,"dtype":str(self.llm.dtype),"style":self.style,"question":question,"menu":menu,"system_prompt":system,"steps":[],"final":None,"status":"running"}
+  trace={"run_id":run_id,"model":self.llm.id,"revision":self.llm.revision,"device":self.llm.device,"dtype":str(self.llm.dtype),"style":self.style,"question":question,"menu":menu,"system_prompt":system,"steps":[],"final":None,"status":"running","completion_contract":self.completion_contract}
   start=time.perf_counter();loaded=set()
   for step in range(max_steps):
    raw,timing=self.llm.generate(messages,1500 if self.skills else 600)
@@ -68,8 +70,17 @@ class Agent:
    try:
     action=parse_action(raw);entry["decision"]=action
     name=action["action"];args=action.get("arguments",{})
+    if self.completion_contract and name=="skill" and action.get("name") in {m["name"] for m in menu}:
+     entry["protocol_normalization"]={"from":name,"to":action["name"]};name=action["name"];action["action"]=name
     if name=="final":
+     if self.completion_contract:
+      from completion import check_completion
+      issues=check_completion(trace,action.get("answer"),self.completion_contract)
+      if issues:raise ValueError("Completion not verified: "+"; ".join(issues))
+      trace["completion_verified"]=True
      trace["final"]=action.get("answer");trace["status"]="finished";trace["steps"].append(entry);break
+    if self.completion_contract and name not in {m["name"] for m in menu}:
+     raise ValueError("Unknown action "+str(name)+". Use an exact name: "+", ".join(m["name"] for m in menu))
     if name.startswith("skill:") and self.skills:
      skill=name.split(":",1)[1]
      if skill not in {"panorama-workflow","image-quality-audit"}:raise ValueError("Unknown skill")
@@ -97,7 +108,7 @@ class ResponseCache:
  def __init__(self):self.directory=ROOT.parent/"work/response_cache";self.directory.mkdir(exist_ok=True)
  def key(self,agent,question,inputs):
   source_hash={str(p.relative_to(ROOT)):digest(p) for p in sorted((ROOT/"src").glob("*.py"))}
-  payload={"model":agent.llm.id,"revision":agent.llm.revision,"device":agent.llm.device,"dtype":str(agent.llm.dtype),"style":agent.style,"skills":agent.skills,"question":question,"menu":agent.menu(),"sources":source_hash,"inputs":{p:digest(ROOT/p) for p in inputs}}
+  payload={"model":agent.llm.id,"revision":agent.llm.revision,"device":agent.llm.device,"dtype":str(agent.llm.dtype),"style":agent.style,"skills":agent.skills,"completion_contract":agent.completion_contract,"controller":type(agent).__name__,"question":question,"menu":agent.menu(),"sources":source_hash,"inputs":{p:digest(ROOT/p) for p in inputs}}
   return hashlib.sha256(json.dumps(payload,sort_keys=True).encode()).hexdigest()
  def execute(self,agent,question,run_id,inputs):
   start=time.perf_counter();key=self.key(agent,question,inputs);p=self.directory/(key+".json")
@@ -111,6 +122,6 @@ class ResponseCache:
    obs=step.get("observation",{})
    path=obs.get("path")
    if path and (ROOT/path).is_file():artifacts[path]=digest(ROOT/path)
-  if trace["status"]=="finished" and not any("error" in s.get("observation",{}) for s in trace["steps"]):
+  if trace["status"]=="finished" and (trace.get("completion_verified") or not any("error" in s.get("observation",{}) for s in trace["steps"])):
    dump(p,{"trace":trace,"artifacts":artifacts})
   return {"cache_hit":False,"seconds":time.perf_counter()-start,"llm_calls":trace["llm_calls"],"trace":trace,"key":key}

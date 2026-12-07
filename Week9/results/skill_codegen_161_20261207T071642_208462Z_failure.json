@@ -1,0 +1,6 @@
+{
+  "trace": "traces/skill_codegen_161_20261207T071642_208462Z.json",
+  "status": "max_steps",
+  "observed_error": "np.sum of a 0/255 mask was reported as pixel count; generic completion feedback did not induce repair",
+  "change_for_next_run": "Separate pixel-count and centroid validation feedback; provide actual measured discrepancy and explain counting nonzero values. Validation criteria unchanged."
+}

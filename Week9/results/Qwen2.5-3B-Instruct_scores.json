@@ -1,0 +1,218 @@
+[
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "zero_shot",
+    "task": "stationery",
+    "variant": 1,
+    "run_id": "Qwen2.5-3B-Instruct_zero_shot_stationery_v1",
+    "seconds": 376.29773292300524,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 5,
+    "errors": 6
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "zero_shot",
+    "task": "stationery",
+    "variant": 2,
+    "run_id": "Qwen2.5-3B-Instruct_zero_shot_stationery_v2",
+    "seconds": 537.1245765649946,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 4,
+    "errors": 7
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "zero_shot",
+    "task": "inventory",
+    "variant": 1,
+    "run_id": "Qwen2.5-3B-Instruct_zero_shot_inventory_v1",
+    "seconds": 731.6155503430055,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 11,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "zero_shot",
+    "task": "inventory",
+    "variant": 2,
+    "run_id": "Qwen2.5-3B-Instruct_zero_shot_inventory_v2",
+    "seconds": 120.51896007399773,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": true,
+      "total": false
+    },
+    "required_tools_used": true,
+    "passed": false,
+    "tool_calls": 7,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "few_shot",
+    "task": "stationery",
+    "variant": 1,
+    "run_id": "Qwen2.5-3B-Instruct_few_shot_stationery_v1",
+    "seconds": 840.528403792996,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 11,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "few_shot",
+    "task": "stationery",
+    "variant": 2,
+    "run_id": "Qwen2.5-3B-Instruct_few_shot_stationery_v2",
+    "seconds": 145.4387971139513,
+    "numeric": {
+      "subtotal": true,
+      "discounted_subtotal": true,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 1,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "few_shot",
+    "task": "inventory",
+    "variant": 1,
+    "run_id": "Qwen2.5-3B-Instruct_few_shot_inventory_v1",
+    "seconds": 1348.480502036051,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 11,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "few_shot",
+    "task": "inventory",
+    "variant": 2,
+    "run_id": "Qwen2.5-3B-Instruct_few_shot_inventory_v2",
+    "seconds": 395.2645627959864,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 5,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "plan_verify",
+    "task": "stationery",
+    "variant": 1,
+    "run_id": "Qwen2.5-3B-Instruct_plan_verify_stationery_v1",
+    "seconds": 637.6013020390528,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 4,
+    "errors": 7
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "plan_verify",
+    "task": "stationery",
+    "variant": 2,
+    "run_id": "Qwen2.5-3B-Instruct_plan_verify_stationery_v2",
+    "seconds": 174.45630751602584,
+    "numeric": {
+      "subtotal": true,
+      "discounted_subtotal": false,
+      "shipping": true,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 5,
+    "errors": 1
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "plan_verify",
+    "task": "inventory",
+    "variant": 1,
+    "run_id": "Qwen2.5-3B-Instruct_plan_verify_inventory_v1",
+    "seconds": 137.08632902201498,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 1,
+    "errors": 0
+  },
+  {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "style": "plan_verify",
+    "task": "inventory",
+    "variant": 2,
+    "run_id": "Qwen2.5-3B-Instruct_plan_verify_inventory_v2",
+    "seconds": 90.65570224198746,
+    "numeric": {
+      "subtotal": false,
+      "discounted_subtotal": false,
+      "shipping": false,
+      "total": false
+    },
+    "required_tools_used": false,
+    "passed": false,
+    "tool_calls": 1,
+    "errors": 0
+  }
+]

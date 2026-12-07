@@ -3,7 +3,8 @@ import argparse,json,sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"src"))
 from common import ROOT,dump,safe_path
-from agent import LocalLLM,Agent
+from agent import LocalLLM
+from native_agent import NativeAgent as Agent
 from image_tools import R
 p=argparse.ArgumentParser()
 p.add_argument("--audio",required=True,help="WAV path relative to Week9")

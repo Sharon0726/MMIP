@@ -1,0 +1,8 @@
+{
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "bwrap: execvp /home/shinyi/MMIP_Week9_20261207/Week9/../.venv/bin/python: No such file or directory\n",
+  "program": "generated/environment_161_1796627345/program.py",
+  "files": [],
+  "sandbox": "bubblewrap; network disabled; input read-only; isolated output; CPU/memory/time limits"
+}

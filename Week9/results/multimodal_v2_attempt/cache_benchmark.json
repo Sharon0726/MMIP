@@ -1,0 +1,33 @@
+{
+  "question": "Match data/boat1.jpg with data/boat2.jpg, stitch them into results/images/cache_panorama.png, and return the panorama path and inlier count.",
+  "disabled_seconds": 48.43741874402622,
+  "disabled_llm_calls": 2,
+  "enabled_miss_seconds": 49.8629480410018,
+  "enabled_miss_llm_calls": 2,
+  "hit_seconds": [
+    48.641440092993435,
+    47.004328111012,
+    46.81108778901398,
+    46.034499977948144,
+    46.76138360600453
+  ],
+  "hit_flags": [
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "hit_llm_calls": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "same_answer_all_hits": true,
+  "disabled_vs_miss_same_answer": true,
+  "speedup_vs_disabled": 1.0347424303050252,
+  "question_change_invalidates": true,
+  "key": "e0d0390730d6c5dfb3036fa1d04bd1c8283d283c990816c718fc50e9f1d87640"
+}
